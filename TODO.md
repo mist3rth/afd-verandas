@@ -45,3 +45,4 @@ Légende : `[ ]` à faire • `[~]` en cours • `[x]` terminé
 - [ ] Déposer le logo (image) dans `public/images/logo-afd.png` ; vectorisation SVG à prévoir
 - [ ] Remplacer les 4 fiches PDF provisoires restantes dans `public/pdf/` par les brochures finales (`pergolas`, `portes-de-garage`, `carports-sas-entree`, `garde-corps-escaliers` ; `brochure-verandas-afd.pdf`, `brochure-portes-entree-afd.pdf`, `brochure-portails-clotures-afd.pdf`, `brochure-fenetres-baies-vitrees-afd.pdf`, `brochure-volets-bso-afd.pdf` et `brochure-decors-metal-afd.pdf` sont déjà en version finale)
 - [ ] Mentions légales (SIRET, hébergeur, directeur de publication)
+- [ ] Passer NEXT_PUBLIC_ALLOW_INDEXING=true dans l'environnement d'hébergement lors de la mise en production officielle (verrou anti-indexation pré-prod actif par défaut)

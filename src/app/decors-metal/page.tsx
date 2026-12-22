@@ -277,12 +277,26 @@ export default function DecorsMetalPage() {
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-col items-start gap-3 pt-1">
               <Button asChild size="lg">
                 <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="justify-center text-center"
+              >
+                <a href={brochure.href} download={brochure.filename}>
+                  <FileDown
+                    className="hidden h-4 w-4 text-brand sm:block"
+                    aria-hidden="true"
+                  />
+                  <span className="text-center">{brochure.label}</span>
+                </a>
               </Button>
             </div>
           </div>

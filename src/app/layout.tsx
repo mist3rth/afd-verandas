@@ -3,7 +3,9 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import {
+  ALLOW_INDEXING,
   localBusinessesJsonLd,
+  NO_INDEX_ROBOTS,
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
@@ -35,6 +37,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  robots: ALLOW_INDEXING ? { index: true, follow: true } : NO_INDEX_ROBOTS,
 };
 
 export default function RootLayout({

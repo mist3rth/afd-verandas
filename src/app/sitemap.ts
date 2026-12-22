@@ -4,8 +4,12 @@ import { blogArticles } from "@/content/blog";
 import { departementsSeo } from "@/content/departements";
 import { offresEmploi } from "@/content/recrutement";
 import { site } from "@/content/site";
+import { ALLOW_INDEXING } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!ALLOW_INDEXING) {
+    return [];
+  }
   const staticRoutes = [
     { path: "/", priority: 1.0 },
     { path: "/verandas/", priority: 0.9 },

@@ -5,6 +5,22 @@ import type { FaqItem } from "@/content/faq";
 
 export type JsonLdObject = Record<string, unknown>;
 
+export const ALLOW_INDEXING =
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
+export const NO_INDEX_ROBOTS: NonNullable<Metadata["robots"]> = {
+  index: false,
+  follow: false,
+  nocache: true,
+  googleBot: {
+    index: false,
+    follow: false,
+    noimageindex: true,
+    "max-snippet": -1,
+    "max-image-preview": "none",
+  },
+};
+
 type MetadataInput = {
   title: string;
   description: string;
@@ -36,8 +52,8 @@ export function buildMetadata({
       title,
       description,
     },
-    robots: noIndex
-      ? { index: false, follow: false }
+    robots: !ALLOW_INDEXING || noIndex
+      ? NO_INDEX_ROBOTS
       : { index: true, follow: true },
   };
 }

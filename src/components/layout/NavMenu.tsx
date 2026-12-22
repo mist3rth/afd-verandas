@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   AppWindow,
@@ -49,6 +50,7 @@ export function NavMenu() {
   const dropdownId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const isHome = isPathActive(pathname, "/");
   const isPergolas = isPathActive(pathname, "/pergolas/");
@@ -153,85 +155,120 @@ export function NavMenu() {
           />
         </button>
 
-        {open ? (
-          <div
-            id={dropdownId}
-            className="absolute left-1/2 top-full z-50 mt-3 w-[34rem] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-card text-ink shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-border bg-surface-alt/70 px-5 py-3 text-xs">
-              <span className="font-semibold text-ink">
-                Toutes nos solutions fabriquées sur-mesure
-              </span>
-              <Link
-                href="/#gammes"
-                onClick={(e) => {
-                  setOpen(false);
-                  if (isHome) {
-                    e.preventDefault();
-                    const target = document.getElementById("gammes");
-                    if (target) {
-                      const reduced = window.matchMedia(
-                        "(prefers-reduced-motion: reduce)"
-                      ).matches;
-                      target.scrollIntoView({
-                        behavior: reduced ? "auto" : "smooth",
-                      });
-                    }
-                    window.history.replaceState(null, "", "/#gammes");
-                  }
-                }}
-                className="font-bold text-brand hover:underline underline-offset-4"
+        <AnimatePresence>
+          {open ? (
+            <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-3 w-[34rem] -translate-x-1/2">
+              <motion.div
+                key="desktop-menuiseries-dropdown"
+                id={dropdownId}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: -10, scale: 0.97 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -6, scale: 0.98 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="pointer-events-auto origin-top overflow-hidden rounded-xl border border-border bg-card text-ink shadow-2xl"
               >
-                Voir nos gammes →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 p-4">
-              {menuiseriesSubItems.map((item) => {
-                const subActive = isPathActive(pathname, item.href);
-                return (
+                <div className="flex items-center justify-between border-b border-border bg-surface-alt/70 px-5 py-3 text-xs">
+                  <span className="font-semibold text-ink">
+                    Toutes nos solutions fabriquées sur-mesure
+                  </span>
                   <Link
-                    key={item.id}
-                    href={item.href}
-                    aria-current={subActive ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-surface-alt",
-                      subActive && "bg-brand/10 ring-1 ring-brand/25"
-                    )}
+                    href="/#gammes"
+                    onClick={(e) => {
+                      setOpen(false);
+                      if (isHome) {
+                        e.preventDefault();
+                        const target = document.getElementById("gammes");
+                        if (target) {
+                          const reduced = window.matchMedia(
+                            "(prefers-reduced-motion: reduce)"
+                          ).matches;
+                          target.scrollIntoView({
+                            behavior: reduced ? "auto" : "smooth",
+                          });
+                        }
+                        window.history.replaceState(null, "", "/#gammes");
+                      }
+                    }}
+                    className="font-bold text-brand hover:underline underline-offset-4"
                   >
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand/10">
-                      <SubItemIcon icon={item.icon} />
-                    </span>
-                    <span className="min-w-0">
-                      <span
-                        className={cn(
-                          "block text-sm font-bold",
-                          subActive ? "text-brand" : "text-ink"
-                        )}
-                      >
-                        {item.label}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-muted leading-snug">
-                        {item.description}
-                      </span>
-                    </span>
+                    Voir nos gammes →
                   </Link>
-                );
-              })}
-            </div>
+                </div>
 
-            <div className="flex items-center justify-between border-t border-border bg-ink px-5 py-2.5 text-xs text-slate-200">
-              <span>
-                <strong className="text-white">Sérénité :</strong> Pose assurée
-                par nos propres salariés.
-              </span>
-              <span className="font-bold text-amber-300">
-                Garantie Décennale
-              </span>
+                <div className="grid grid-cols-2 gap-2 p-4">
+                  {menuiseriesSubItems.map((item, index) => {
+                    const subActive = isPathActive(pathname, item.href);
+                    return (
+                      <motion.div
+                        key={item.id}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                duration: 0.2,
+                                delay: 0.03 + index * 0.018,
+                                ease: [0.22, 1, 0.36, 1],
+                              }
+                        }
+                      >
+                        <Link
+                          href={item.href}
+                          aria-current={subActive ? "page" : undefined}
+                          onClick={() => setOpen(false)}
+                          className={cn(
+                            "flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-surface-alt",
+                            subActive && "bg-brand/10 ring-1 ring-brand/25"
+                          )}
+                        >
+                          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand/10">
+                            <SubItemIcon icon={item.icon} />
+                          </span>
+                          <span className="min-w-0">
+                            <span
+                              className={cn(
+                                "block text-sm font-bold",
+                                subActive ? "text-brand" : "text-ink"
+                              )}
+                            >
+                              {item.label}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-muted leading-snug">
+                              {item.description}
+                            </span>
+                          </span>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-border bg-ink px-5 py-2.5 text-xs text-slate-200">
+                  <span>
+                    <strong className="text-white">Sérénité :</strong> Pose assurée
+                    par nos propres salariés.
+                  </span>
+                  <span className="font-bold text-amber-300">
+                    Garantie Décennale
+                  </span>
+                </div>
+              </motion.div>
             </div>
-          </div>
-        ) : null}
+          ) : null}
+        </AnimatePresence>
       </div>
 
       <Link

@@ -163,28 +163,45 @@ export function MobileNav() {
                   transition={
                     prefersReducedMotion
                       ? { duration: 0 }
-                      : { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
+                      : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
                   }
                   className="overflow-hidden"
                 >
                   <div className="mt-1 ml-3 flex flex-col gap-1 border-l-2 border-brand/25 pl-3">
-                    {menuiseriesSubItems.map((item) => {
+                    {menuiseriesSubItems.map((item, index) => {
                       const active = isPathActive(pathname, item.href);
                       return (
-                        <SheetClose asChild key={item.id}>
-                          <Link
-                            href={item.href}
-                            aria-current={active ? "page" : undefined}
-                            className={cn(
-                              "rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors",
-                              active
-                                ? "bg-brand/10 font-bold text-brand"
-                                : "hover:bg-surface-alt"
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        </SheetClose>
+                        <motion.div
+                          key={item.id}
+                          initial={
+                            prefersReducedMotion ? false : { opacity: 0, x: -8 }
+                          }
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0 }
+                              : {
+                                  duration: 0.22,
+                                  delay: index * 0.022,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }
+                          }
+                        >
+                          <SheetClose asChild>
+                            <Link
+                              href={item.href}
+                              aria-current={active ? "page" : undefined}
+                              className={cn(
+                                "block rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors",
+                                active
+                                  ? "bg-brand/10 font-bold text-brand"
+                                  : "hover:bg-surface-alt"
+                              )}
+                            >
+                              {item.label}
+                            </Link>
+                          </SheetClose>
+                        </motion.div>
                       );
                     })}
                   </div>
