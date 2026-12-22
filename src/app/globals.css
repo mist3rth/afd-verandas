@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design System AFD — tokens (univers Particuliers par défaut)
+   L'univers Pro se déclinera via [data-universe="pro"] sur <html>.
+   ------------------------------------------------------------------ */
+:root {
+  --brand: #95131b;
+  --brand-hover: #7a0f16;
+  --accent: #ee6119;
+  --surface: #faf8f5;
+  --surface-alt: #f2ede6;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --ring: #95131b;
+  --radius: 0.75rem;
+}
+
+[data-universe="pro"] {
+  --surface: #0f172a;
+  --surface-alt: #1e293b;
+  --card: #1e293b;
+  --ink: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #334155;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* alias shadcn */
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-primary: var(--brand);
+  --color-primary-foreground: #ffffff;
+  --color-muted-foreground: var(--muted);
+  --color-input: var(--border);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Lenis (smooth scroll) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: hero-reveal 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-deck="stacked"] .step-deck-card[data-stacked="true"] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  [data-deck="revealed"] .step-deck-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      transform 950ms cubic-bezier(0.22, 1, 0.36, 1) var(--stack-delay, 0ms),
+      opacity 550ms ease var(--stack-delay, 0ms),
+      box-shadow 250ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    [data-deck="stacked"] .step-deck-card[data-stacked="true"] {
+      opacity: 0;
+      transform: translate3d(calc(var(--stack-index, 1) * (-100% - 1.5rem)), calc(var(--stack-index, 1) * 6px), 0)
+        scale(calc(1 - var(--stack-index, 1) * 0.03));
+    }
+  }
+}
+
+@keyframes infrared-wave {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@keyframes infrared-core {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.infrared-wave {
+  animation: infrared-wave 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.infrared-core {
+  animation: infrared-core 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.infrared-card:hover .infrared-wave,
+.infrared-card:hover .infrared-core {
+  animation-play-state: paused;
+}
+
+.ral-blade {
+  transform: rotate(var(--fan-rest, 0deg));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.ral-card:hover .ral-blade,
+.ral-card:focus-within .ral-blade {
+  transform: rotate(var(--fan-open, 0deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

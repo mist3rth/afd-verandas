@@ -1,0 +1,22 @@
+# dépendances
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# mock des leads (données personnelles)
+/data/
+
+# env
+.env*
+!.env.example
+
+# divers
+.DS_Store
+npm-debug.log*
+
+# dossiers de travail locaux
+/Nouveau dossier/
