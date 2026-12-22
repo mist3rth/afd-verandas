@@ -12,8 +12,11 @@ export const SheetClose = DialogPrimitive.Close;
 export function SheetContent({
   className,
   children,
+  hideCloseButton = false,
   ...props
-}: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>) {
+}: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+  hideCloseButton?: boolean;
+}) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs sm:block" />
@@ -24,12 +27,14 @@ export function SheetContent({
         )}
         {...props}
       >
-        <DialogPrimitive.Close
-          className="ml-auto inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface-alt text-ink ring-1 ring-border/80 transition-all duration-200 hover:bg-brand hover:text-white hover:ring-brand active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          aria-label="Fermer le menu"
-        >
-          <X className="h-5 w-5 stroke-[2.25]" aria-hidden="true" />
-        </DialogPrimitive.Close>
+        {!hideCloseButton ? (
+          <DialogPrimitive.Close
+            className="ml-auto inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface-alt text-ink ring-1 ring-border/80 transition-all duration-200 hover:bg-brand hover:text-white hover:ring-brand active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            aria-label="Fermer le menu"
+          >
+            <X className="h-5 w-5 stroke-[2.25]" aria-hidden="true" />
+          </DialogPrimitive.Close>
+        ) : null}
         {children}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>

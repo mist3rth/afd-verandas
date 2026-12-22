@@ -16,6 +16,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MobileCarousel } from "@/components/ui/MobileCarousel";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageBanner } from "@/components/sections/PageBanner";
 
@@ -226,7 +227,11 @@ export default async function ShowroomAgencePage({
           Découvrir nos autres showrooms
         </h2>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <MobileCarousel
+          ariaLabel="Nos autres showrooms AFD"
+          desktopGridClassName="sm:grid-cols-1 md:grid-cols-3"
+          className="mt-6"
+        >
           {autresShowrooms.map((autre) => {
             const autreMedia = showroomMedia[autre.id];
             return (
@@ -268,7 +273,7 @@ export default async function ShowroomAgencePage({
               </Link>
             );
           })}
-        </div>
+        </MobileCarousel>
       </section>
 
       <CtaBand

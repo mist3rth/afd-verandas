@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Home, Menu } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ChevronDown, Home, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { menuiseriesSubItems } from "@/content/site";
 import { cn, isPathActive, scrollPageToTop } from "@/lib/utils";
@@ -24,18 +25,16 @@ function mobileLinkClass(active: boolean, base: string): string {
 
 export function MobileNav() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [menuiseriesOpen, setMenuiseriesOpen] = useState(false);
-
   const isMenuiseriesActive = menuiseriesSubItems.some((item) =>
     isPathActive(pathname, item.href)
   );
+  const [open, setOpen] = useState(false);
+  const [menuiseriesOpen, setMenuiseriesOpen] = useState(isMenuiseriesActive);
+  const prefersReducedMotion = useReducedMotion();
 
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
-    if (!nextOpen) {
-      setMenuiseriesOpen(false);
-    }
+    setMenuiseriesOpen(nextOpen ? isMenuiseriesActive : false);
   };
 
   return (
@@ -50,8 +49,31 @@ export function MobileNav() {
           <Menu className="h-5 w-5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent className="overflow-y-auto">
+      <SheetContent hideCloseButton className="overflow-y-auto">
         <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
+        <div className="flex items-center justify-between gap-3 border-b border-border pb-3.5">
+          <SheetClose asChild>
+            <Link
+              href="/demande-de-devis/"
+              className="group inline-flex min-w-0 flex-1 items-center justify-between gap-2 rounded-full bg-brand py-2 pr-2 pl-4 font-display text-[13px] font-extrabold text-white shadow-sm transition-all duration-200 hover:bg-brand-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-sm"
+            >
+              <span className="truncate">Demander mon devis gratuit</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover:translate-x-0.5"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          </SheetClose>
+
+          <SheetClose
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface-alt text-ink ring-1 ring-border/80 transition-all duration-200 hover:bg-brand hover:text-white hover:ring-brand active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            aria-label="Fermer le menu"
+          >
+            <X className="h-5 w-5 stroke-[2.25]" aria-hidden="true" />
+          </SheetClose>
+        </div>
         <nav aria-label="Menu mobile" className="flex flex-col gap-1.5">
           <SheetClose asChild>
             <Link
@@ -107,7 +129,7 @@ export function MobileNav() {
               className={cn(
                 "flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-left text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 isMenuiseriesActive || menuiseriesOpen
-                  ? "bg-brand/10 text-brand"
+                  ? "text-brand"
                   : "text-ink hover:bg-surface-alt"
               )}
             >
@@ -121,32 +143,45 @@ export function MobileNav() {
               />
             </button>
 
-            {menuiseriesOpen ? (
-              <div
-                id="mobile-menuiseries-submenu"
-                className="mt-1 ml-3 flex flex-col gap-1 border-l-2 border-brand/25 pl-3"
-              >
-                {menuiseriesSubItems.map((item) => {
-                  const active = isPathActive(pathname, item.href);
-                  return (
-                    <SheetClose asChild key={item.id}>
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors",
-                          active
-                            ? "bg-brand/10 font-bold text-brand"
-                            : "hover:bg-surface-alt"
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    </SheetClose>
-                  );
-                })}
-              </div>
-            ) : null}
+            <AnimatePresence initial={false}>
+              {menuiseriesOpen ? (
+                <motion.div
+                  key="mobile-menuiseries-submenu"
+                  id="mobile-menuiseries-submenu"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
+                  }
+                  className="overflow-hidden"
+                >
+                  <div className="mt-1 ml-3 flex flex-col gap-1 border-l-2 border-brand/25 pl-3">
+                    {menuiseriesSubItems.map((item) => {
+                      const active = isPathActive(pathname, item.href);
+                      return (
+                        <SheetClose asChild key={item.id}>
+                          <Link
+                            href={item.href}
+                            aria-current={active ? "page" : undefined}
+                            className={cn(
+                              "rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors",
+                              active
+                                ? "bg-brand/10 font-bold text-brand"
+                                : "hover:bg-surface-alt"
+                            )}
+                          >
+                            {item.label}
+                          </Link>
+                        </SheetClose>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </div>
 
           <SheetClose asChild>
@@ -225,23 +260,6 @@ export function MobileNav() {
             </SheetClose>
           </div>
         </nav>
-
-        <div className="mt-auto border-t border-border pt-4">
-          <SheetClose asChild>
-            <Link
-              href="/demande-de-devis/"
-              className="group flex w-full items-center justify-between rounded-full bg-brand py-2.5 pr-2.5 pl-6 font-display text-[15px] font-extrabold text-white shadow-md transition-all duration-200 hover:bg-brand-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              <span>Demander mon devis gratuit</span>
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover:translate-x-0.5"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </Link>
-          </SheetClose>
-        </div>
       </SheetContent>
     </Sheet>
   );
