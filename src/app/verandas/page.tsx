@@ -319,12 +319,15 @@ export default function VerandasPage() {
               />
 
               <div className="relative z-10 m-4 rounded-2xl bg-ink/95 p-6 text-white shadow-xl ring-1 ring-white/10 backdrop-blur-xs sm:m-6 sm:p-7">
-                <p className="font-display text-4xl font-extrabold tracking-tight tabular-nums text-white sm:text-5xl">
-                  <span>+20</span>{" "}
-                  <span aria-hidden="true" className="text-[#f25c66]">
+                <p className="font-display text-[30px] leading-tight font-extrabold tracking-tight tabular-nums text-white min-[400px]:text-4xl min-[400px]:leading-[2.5rem] sm:text-5xl sm:leading-none">
+                  <span className="text-[30px] min-[400px]:text-4xl sm:text-5xl">+20</span>{" "}
+                  <span
+                    aria-hidden="true"
+                    className="text-[24px] text-[#f25c66] min-[400px]:text-4xl sm:text-5xl"
+                  >
                     →
                   </span>{" "}
-                  <span>+40 m²</span>
+                  <span className="text-[30px] min-[400px]:text-4xl sm:text-5xl">+40 m²</span>
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-200">
                   Agrandissez votre maison sans déménager : nous concevons des

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Home, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { menuiseriesSubItems } from "@/content/site";
 import { cn, isPathActive, scrollPageToTop } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,7 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
   const [menuiseriesOpen, setMenuiseriesOpen] = useState(isMenuiseriesActive);
   const prefersReducedMotion = useReducedMotion();
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
@@ -41,6 +42,7 @@ export function MobileNav() {
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger asChild>
         <Button
+          ref={triggerRef}
           variant="outline"
           size="icon"
           className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white lg:hidden"
@@ -49,7 +51,14 @@ export function MobileNav() {
           <Menu className="h-5 w-5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent hideCloseButton className="overflow-y-auto">
+      <SheetContent
+        hideCloseButton
+        className="overflow-y-auto"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          triggerRef.current?.focus({ preventScroll: true });
+        }}
+      >
         <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
         <div className="flex items-center justify-between gap-3 border-b border-border pb-3.5">
           <SheetClose asChild>
@@ -220,6 +229,24 @@ export function MobileNav() {
               )}
             >
               À propos
+            </Link>
+          </SheetClose>
+          <SheetClose asChild>
+            <Link
+              href="/magazine/"
+              aria-current={
+                isPathActive(pathname, "/magazine/") ||
+                pathname.startsWith("/magazine/")
+                  ? "page"
+                  : undefined
+              }
+              className={mobileLinkClass(
+                isPathActive(pathname, "/magazine/") ||
+                  pathname.startsWith("/magazine/"),
+                "rounded-lg px-3 py-2.5 text-base font-semibold text-ink"
+              )}
+            >
+              Blog et actualités
             </Link>
           </SheetClose>
           <SheetClose asChild>

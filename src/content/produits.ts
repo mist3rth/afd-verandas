@@ -86,6 +86,7 @@ import gardeCorpsOptionToutVitre from "@/assets/images/garde-corps-option-tout-v
 import gardeCorpsOptionMultiMateriaux from "@/assets/images/garde-corps-option-multi-materiaux.jpg";
 import gardeCorpsInoxCables from "@/assets/images/garde-corps-inox-cables.jpg";
 import escalierGardeCorpsDesign from "@/assets/images/escalier-garde-corps-design.jpg";
+import afdProMetallerie from "@/assets/images/afd-pro-metallerie.jpg";
 import decorsMetalVegetal from "@/assets/images/decors-metal-vegetal.jpg";
 import decorCardPortail from "@/assets/images/decor-card-portail.jpg";
 import decorCardGardeCorps from "@/assets/images/decor-card-garde-corps.jpg";
@@ -185,6 +186,7 @@ export const images = {
   gardeCorpsOptionMultiMateriaux,
   gardeCorpsInoxCables,
   escalierGardeCorpsDesign,
+  afdProMetallerie,
   decorsMetalVegetal,
   decorCardPortail,
   decorCardGardeCorps,

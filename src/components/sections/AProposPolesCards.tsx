@@ -11,6 +11,7 @@ const polesCards = [
     image: images.heroVerandaPergola,
     imageAlt:
       "Véranda et pergola bioclimatique aluminium AFD Habitat sur maison individuelle",
+    imageClassName: "object-center",
     cardBg: "bg-brand",
     textColor: "text-white/90",
   },
@@ -19,9 +20,10 @@ const polesCards = [
     title: "AFD Pro & Métallerie",
     description:
       "Murs-rideaux, verrières monumentales, terrasses CHR conformes ERP et métallerie lourde pour architectes, bailleurs et collectivités (pôle historique à Grenoble et La Châtre).",
-    image: images.escalierGardeCorpsDesign,
+    image: images.afdProMetallerie,
     imageAlt:
-      "Ouvrage de métallerie et verrière architecturale réalisé par AFD Pro & Métallerie",
+      "Verrière monumentale, murs-rideaux aluminium, garde-corps métalliques et terrasse CHR réalisés par AFD Pro & Métallerie",
+    imageClassName: "object-[50%_65%]",
     cardBg: "bg-ink",
     textColor: "text-slate-200",
   },
@@ -32,7 +34,16 @@ export function AProposPolesCards() {
     <div className="mt-14 grid gap-6 md:grid-cols-2">
       {polesCards.map(
         (
-          { id, title, description, image, imageAlt, cardBg, textColor },
+          {
+            id,
+            title,
+            description,
+            image,
+            imageAlt,
+            imageClassName,
+            cardBg,
+            textColor,
+          },
           index
         ) => (
           <article
@@ -48,7 +59,7 @@ export function AProposPolesCards() {
                 fill
                 sizes="(min-width: 768px) 22vw, 100vw"
                 quality={75}
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                className={`object-cover ${imageClassName} transition-transform duration-500 ease-out group-hover:scale-105`}
               />
             </div>
 

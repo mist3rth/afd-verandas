@@ -357,7 +357,7 @@ export default function DecorsMetalPage() {
               />
 
               <div className="relative z-10 m-4 rounded-2xl bg-ink/95 p-6 text-white shadow-xl ring-1 ring-white/10 backdrop-blur-xs sm:m-6 sm:p-7">
-                <p className="font-display text-4xl font-extrabold tracking-tight tabular-nums text-white sm:text-5xl">
+                <p className="font-display text-[26px] leading-tight font-extrabold tracking-tight tabular-nums text-white min-[400px]:text-4xl min-[400px]:leading-[2.5rem] sm:text-5xl sm:leading-none">
                   <span>+45</span>{" "}
                   <span className="text-[#f25c66]">motifs laser</span>
                 </p>
