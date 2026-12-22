@@ -98,7 +98,7 @@ export function MobileCarousel({
         aria-label={ariaLabel}
         data-lenis-prevent-touch=""
         className={cn(
-          "-mx-4 flex touch-pan-x snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0",
+          "-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto overflow-y-hidden px-4 pt-1 pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0",
           desktopGridClassName
         )}
       >
