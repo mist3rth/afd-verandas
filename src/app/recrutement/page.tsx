@@ -290,7 +290,7 @@ export default function RecrutementPage() {
 
               <div className="relative z-10 aspect-[16/10] w-full overflow-hidden bg-black/25 sm:col-span-5 sm:aspect-auto sm:h-full">
                 <Image
-                  src={images.showroomGrenoble}
+                  src={images.recrutementAgencesProximite}
                   alt="Agence et showroom régional AFD à Seyssinet-Pariset près de Grenoble (38)"
                   fill
                   sizes="(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw"

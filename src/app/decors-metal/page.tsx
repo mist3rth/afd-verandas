@@ -93,6 +93,19 @@ const applicationsDecors = [
       "Tôle aluminium ou acier jusqu'à 4 mm résistante aux vents et UV",
     ],
   },
+  {
+    badge: "Façades & habillages",
+    image: images.decorCardFacade,
+    alt: "Panneaux décoratifs en métal gris anthracite découpés au laser à motif bambou encadrant une fenêtre sur une façade contemporaine",
+    titre: "Habillez vos façades & encadrements",
+    accroche:
+      "Sublimez un mur extérieur, un encadrement de fenêtre ou une paroi intérieure avec des panneaux décoratifs sur-mesure en aluminium ou acier.",
+    points: [
+      "Encadrement de fenêtres, tableaux architecturaux et habillages muraux",
+      "Jeux de contraste saisissants avec la couleur de votre enduit ou bardage",
+      "Fixation soignée en applique et thermolaquage durable résistant aux UV",
+    ],
+  },
 ] as const;
 
 type MotifCatalogueItem = {
@@ -411,7 +424,7 @@ export default function DecorsMetalPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {applicationsDecors.map(
             ({ badge, image, alt, titre, accroche, points }) => (
               <article
@@ -423,7 +436,7 @@ export default function DecorsMetalPage() {
                     src={image}
                     alt={alt}
                     fill
-                    sizes="(min-width: 1024px) 31vw, 100vw"
+                    sizes="(min-width: 1280px) 23vw, (min-width: 768px) 46vw, 100vw"
                     quality={75}
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
@@ -597,16 +610,18 @@ export default function DecorsMetalPage() {
                   key={titre}
                   className="rounded-2xl border border-white/10 bg-ink p-7 text-white shadow-sm"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-6 font-display text-lg font-extrabold text-white">
-                    {titre}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <div className="flex items-center gap-3.5 min-[400px]:block">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-[16px] leading-snug font-extrabold text-white min-[400px]:mt-6 min-[400px]:text-lg min-[400px]:leading-7">
+                      {titre}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 min-[400px]:mt-2.5">
                     {detail}
                   </p>
                 </article>
@@ -630,16 +645,18 @@ export default function DecorsMetalPage() {
                   key={titre}
                   className="rounded-2xl border border-white/10 bg-ink p-7 text-white shadow-sm"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-6 font-display text-lg font-extrabold text-white">
-                    {titre}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <div className="flex items-center gap-3.5 min-[400px]:block">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-[16px] leading-snug font-extrabold text-white min-[400px]:mt-6 min-[400px]:text-lg min-[400px]:leading-7">
+                      {titre}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 min-[400px]:mt-2.5">
                     {detail}
                   </p>
                 </article>

@@ -73,7 +73,7 @@ export function ProductGrid() {
               <CardFooter className="mt-auto">
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0 after:z-10"
                 >
                   <span>Découvrir cette gamme</span>
                   <ArrowRight
@@ -109,7 +109,7 @@ export function ProductGrid() {
               <CardFooter>
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0 after:z-10"
                 >
                   <span>Découvrir cette gamme</span>
                   <ArrowRight

@@ -724,7 +724,7 @@ export const menuiseriesPages = {
           "Les ajours laissent passer la lumière naturelle et l'air tout en filtrant efficacement le vis-à-vis et les coups de vent.",
       },
     ],
-    configurationsTitle: "Trois façons d'intégrer nos décors métalliques",
+    configurationsTitle: "Plusieurs façons d'intégrer nos décors métalliques",
     configurations: [
       {
         titre: "Créez votre propre portail & portillon",

@@ -80,16 +80,18 @@ export function RecrutementParallaxHero() {
                 key={id}
                 className="rounded-3xl border border-white/15 bg-ink/80 p-7 text-white shadow-xl backdrop-blur-md transition-colors duration-300 hover:border-white/30 hover:bg-ink/90"
               >
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white shadow-sm"
-                >
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-6 font-display text-xl font-extrabold text-white">
-                  {titre}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+                <div className="flex items-center gap-3.5 min-[400px]:block">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-sm"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="font-display text-[16px] leading-snug font-extrabold text-white min-[400px]:mt-6 min-[400px]:text-xl min-[400px]:leading-7">
+                    {titre}
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-200 min-[400px]:mt-2.5">
                   {detail}
                 </p>
               </article>

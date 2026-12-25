@@ -26,7 +26,7 @@ export function ShowroomsList({ showHeading = true }: { showHeading?: boolean })
 
           <Link
             href={`/showrooms/agence/${agence.id}/`}
-            className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-hover focus-visible:outline-none after:absolute after:inset-0"
+            className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-hover focus-visible:outline-none after:absolute after:inset-0 after:z-10"
           >
             <span>Découvrir le showroom</span>
             <ArrowRight

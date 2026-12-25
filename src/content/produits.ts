@@ -46,6 +46,7 @@ import carportFermetureBriseVue from "@/assets/images/carport-fermeture-brise-vu
 import carportLedRechargeVe from "@/assets/images/carport-led-recharge-ve.jpg";
 import maisonContemporaine from "@/assets/images/maison-contemporaine.jpg";
 import ctaBandBg from "@/assets/images/cta-band-bg.jpg";
+import departementCardBg from "@/assets/images/departement-card-bg.jpg";
 import porteEntree from "@/assets/images/porte-entree.jpg";
 import porteEntreeHome from "@/assets/images/porte-entree-home.jpg";
 import porteEntreeHero from "@/assets/images/porte-entree-hero.jpg";
@@ -94,6 +95,8 @@ import accueilDossierShowroom from "@/assets/images/accueil-dossier-showroom.jpg
 import usineSiegeAfd from "@/assets/images/usine-siege-afd.jpg";
 import recrutementChantierAfdParallax from "@/assets/images/recrutement-chantier-afd-parallax.jpg";
 import recrutementUsineLaChatre from "@/assets/images/recrutement-usine-la-chatre.jpg";
+import recrutementAgencesProximite from "@/assets/images/recrutement-agences-proximite.jpg";
+import recrutementDirecteurMarketing from "@/assets/images/recrutement-directeur-marketing.jpg";
 import gardeCorpsVerreMezzanine from "@/assets/images/garde-corps-verre-mezzanine.jpg";
 import gardeCorpsMezzanineVerre from "@/assets/images/garde-corps-mezzanine-verre.jpg";
 import gardeCorpsVueEnsemble from "@/assets/images/garde-corps-vue-ensemble.jpg";
@@ -111,6 +114,7 @@ import decorsMetalDecoupeLaser from "@/assets/images/decors-metal-decoupe-laser.
 import decorCardPortail from "@/assets/images/decor-card-portail.jpg";
 import decorCardGardeCorps from "@/assets/images/decor-card-garde-corps.jpg";
 import decorCardBriseVue from "@/assets/images/decor-card-brise-vue.jpg";
+import decorCardFacade from "@/assets/images/decor-card-facade.jpg";
 import decorOptionToleLaser from "@/assets/images/decor-option-tole-laser.jpg";
 import decorOptionNuancierRal from "@/assets/images/decor-option-nuancier-ral.jpg";
 import decorMetalUthred from "@/assets/images/decor-metal-uthred.jpg";
@@ -166,6 +170,7 @@ export const images = {
   carportLedRechargeVe,
   maisonContemporaine,
   ctaBandBg,
+  departementCardBg,
   porteEntree,
   porteEntreeHome,
   porteEntreeHero,
@@ -214,6 +219,8 @@ export const images = {
   usineSiegeAfd,
   recrutementChantierAfdParallax,
   recrutementUsineLaChatre,
+  recrutementAgencesProximite,
+  recrutementDirecteurMarketing,
   gardeCorpsVerreMezzanine,
   gardeCorpsMezzanineVerre,
   gardeCorpsVueEnsemble,
@@ -231,6 +238,7 @@ export const images = {
   decorCardPortail,
   decorCardGardeCorps,
   decorCardBriseVue,
+  decorCardFacade,
   decorOptionToleLaser,
   decorOptionNuancierRal,
   decorMetalUthred,

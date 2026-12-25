@@ -678,16 +678,18 @@ export default function PortesEntreePage() {
                   key={titre}
                   className="rounded-2xl border border-white/10 bg-ink p-7 text-white shadow-sm"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-6 font-display text-lg font-extrabold text-white">
-                    {titre}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <div className="flex items-center gap-3.5 min-[400px]:block">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-[16px] leading-snug font-extrabold text-white min-[400px]:mt-6 min-[400px]:text-lg min-[400px]:leading-7">
+                      {titre}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 min-[400px]:mt-2.5">
                     {detail}
                   </p>
                 </article>
@@ -711,16 +713,18 @@ export default function PortesEntreePage() {
                   key={titre}
                   className="rounded-2xl border border-white/10 bg-ink p-7 text-white shadow-sm"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-6 font-display text-lg font-extrabold text-white">
-                    {titre}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <div className="flex items-center gap-3.5 min-[400px]:block">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-[16px] leading-snug font-extrabold text-white min-[400px]:mt-6 min-[400px]:text-lg min-[400px]:leading-7">
+                      {titre}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 min-[400px]:mt-2.5">
                     {detail}
                   </p>
                 </article>

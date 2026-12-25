@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { agences, getAgenceBySlug, showroomMedia } from "@/content/agences";
 import { getDepartementsByAgence } from "@/content/departements";
+import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -195,24 +196,45 @@ export default async function ShowroomAgencePage({
             {departements.map((dept) => (
               <Card
                 key={dept.slug}
-                className="flex flex-col justify-between transition-shadow hover:shadow-md"
+                className="group relative isolate flex cursor-pointer flex-col justify-between overflow-hidden border-white/10 bg-[#0d1118] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lg focus-within:ring-2 focus-within:ring-brand/60 focus-within:ring-offset-2"
               >
-                <CardHeader className="space-y-1.5">
-                  <Badge variant="neutral" className="w-fit">
+                <Image
+                  src={images.departementCardBg}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                  quality={75}
+                  className="object-cover object-center opacity-70 transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0d1118]/90 via-[#0d1118]/72 to-[#0d1118]/50"
+                />
+                <CardHeader className="relative z-10 space-y-1.5">
+                  <Badge
+                    variant="neutral"
+                    className="w-fit border-white/15 bg-white/10 text-white backdrop-blur-xs"
+                  >
                     Département {dept.code}
                   </Badge>
-                  <CardTitle className="text-lg">{dept.nom}</CardTitle>
+                  <CardTitle className="text-lg text-white">
+                    {dept.nom}
+                  </CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-1 flex-col justify-between gap-4 text-sm">
-                  <p className="text-muted">
+                <CardContent className="relative z-10 flex flex-1 flex-col justify-between gap-4 text-sm">
+                  <p className="text-slate-200">
                     Secteurs : {dept.villesCles.join(", ")}.
                   </p>
                   <Link
                     href={`/showrooms/${dept.slug}/`}
-                    className="inline-flex w-fit items-center gap-1.5 font-semibold text-brand transition-colors hover:text-brand-hover hover:underline underline-offset-4"
+                    className="inline-flex w-fit items-center gap-1.5 font-semibold text-white transition-colors group-hover:text-[#ff8a92] group-hover:underline underline-offset-4 focus-visible:outline-none after:absolute after:inset-0 after:z-10"
                   >
                     <span>Voir la page locale</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </CardContent>
               </Card>

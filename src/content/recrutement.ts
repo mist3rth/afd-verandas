@@ -249,9 +249,9 @@ export const offresEmploi: readonly OffreEmploi[] = [
     experience: "7 ans+ en stratégie digitale, produit web & workflows IA",
     priseDePoste: "Création de poste stratégique",
     datePublicationIso: "2026-12-01",
-    image: images.showroomCourtry,
+    image: images.recrutementDirecteurMarketing,
     imageAlt:
-      "Showroom contemporain AFD vitré reflétant l'alliance entre savoir-faire industriel et stratégie digitale moderne",
+      "Directeur marketing et stratégie digitale travaillant sur la feuille de route produit et IA face à un showroom aluminium AFD",
     accroche:
       "Pilotez la transformation digitale, l'acquisition multi-bassins (Habitat & Pro) et la création d'outils produits propulsés par l'IA directement auprès de la présidence.",
     pointsCles: [
