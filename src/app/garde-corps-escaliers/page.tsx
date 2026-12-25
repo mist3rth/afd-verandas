@@ -17,6 +17,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { GardeCorpsFinitionsEditorial } from "@/components/sections/GardeCorpsFinitionsEditorial";
@@ -81,7 +82,7 @@ const espacesGardeCorps = [
   },
   {
     badge: "Lumière & transparence",
-    image: images.gardeCorpsVerreMezzanine,
+    image: images.gardeCorpsMezzanineVerre,
     alt: "Garde-corps en verre feuilleté et poteaux noirs sécurisant une mezzanine lumineuse",
     titre: "Pour mezzanine & vide sur séjour",
     accroche:
@@ -203,7 +204,7 @@ export default function GardeCorpsEscaliersPage() {
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden rounded-2xl border border-border lg:col-span-7">
             <Image
-              src={images.decorCardGardeCorps}
+              src={images.gardeCorpsVueEnsemble}
               alt="Garde-corps extérieur sur-mesure en aluminium thermolaqué gris anthracite délimitant une terrasse contemporaine"
               fill
               priority
@@ -232,7 +233,10 @@ export default function GardeCorpsEscaliersPage() {
             </ul>
             <div className="flex flex-col items-start gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
+                <Link
+                  href={`/demande-de-devis/?projet=${data.projectParam}`}
+                  data-sticky-cta-trigger="true"
+                >
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -763,6 +767,10 @@ export default function GardeCorpsEscaliersPage() {
       <DecorsMetalCallout />
       <FaqSection title={data.faqTitle} items={data.faq} />
       <CtaBand title={data.ctaTitle} ctaLabel={data.ctaLabel} />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href={`/demande-de-devis/?projet=${data.projectParam}`}
+      />
     </>
   );
 }

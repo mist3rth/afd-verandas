@@ -24,6 +24,7 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
+import { MobileCarousel } from "@/components/ui/MobileCarousel";
 import { PageBanner } from "@/components/sections/PageBanner";
 
 export const dynamicParams = false;
@@ -360,7 +361,11 @@ export default async function OffreEmploiDetailPage({
             </Button>
           </div>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <MobileCarousel
+            ariaLabel="Autres postes ouverts chez AFD"
+            desktopGridClassName="sm:grid-cols-1 lg:grid-cols-3"
+            className="mt-8"
+          >
             {autresOffres.map((item) => (
               <article
                 key={item.slug}
@@ -410,7 +415,7 @@ export default async function OffreEmploiDetailPage({
                 </div>
               </article>
             ))}
-          </div>
+          </MobileCarousel>
         </div>
       </section>
     </>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin, Star } from "lucide-react";
 import { images } from "@/content/produits";
@@ -12,24 +12,44 @@ const highlights = [
   "Fabrication 100% française",
 ] as const;
 
+const heroAlt =
+  "Pergola bioclimatique aluminium à lames orientables avec brise-soleil latéraux, baies vitrées et éclairage LED AFD au crépuscule";
+
 export function Hero() {
+  const commonImg = {
+    alt: heroAlt,
+    fill: true,
+    priority: true,
+    sizes: "100vw",
+    quality: 75,
+  } as const;
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({ ...commonImg, src: images.heroHomeDesktop });
+
+  const { props: mobileProps } = getImageProps({
+    ...commonImg,
+    src: images.heroHomeMobile,
+  });
+
   return (
     <section
+      id="home-hero"
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-ink text-white"
     >
-      <Image
-        src={images.heroVerandaPergola}
-        alt="Véranda aluminium et pergola bioclimatique AFD installées sur une maison en pierre au coucher du soleil"
-        fill
-        priority
-        sizes="100vw"
-        quality={75}
-        className="object-cover object-center"
-      />
+      <picture className="pointer-events-none absolute inset-0 h-full w-full">
+        <source media="(min-width: 640px)" srcSet={desktopSrcSet} sizes="100vw" />
+        <img
+          {...mobileProps}
+          alt={heroAlt}
+          className="h-full w-full object-cover object-center"
+        />
+      </picture>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/75 to-ink/35"
+        className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/20 sm:from-ink/88 sm:via-ink/45 sm:via-55% sm:to-transparent"
       />
 
       <div className="relative w-full px-4 py-[30px] sm:px-[30px] sm:py-24 lg:py-28">
@@ -81,21 +101,22 @@ export function Hero() {
           >
             <Button asChild size="lg" className="text-[14px] sm:text-base">
               <Link href="/demande-de-devis/">
-                <span>Demander mon étude 3D gratuite</span>
+                <span>Demander mon devis</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white/30 bg-white/10 text-[15px] text-white hover:bg-white/20 sm:text-base"
+            <Link
+              href="/showrooms/"
+              className="group inline-flex min-h-11 items-center justify-center gap-2 px-2 py-2 text-[15px] font-semibold text-white/95 transition-colors hover:text-white focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:justify-start sm:px-3 sm:text-base"
             >
-              <Link href="/showrooms/">
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span>Découvrir nos 4 showrooms</span>
-              </Link>
-            </Button>
+              <MapPin
+                className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:scale-110"
+                aria-hidden="true"
+              />
+              <span className="underline-offset-4 group-hover:underline">
+                Découvrir nos 4 showrooms
+              </span>
+            </Link>
           </div>
         </div>
       </div>

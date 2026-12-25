@@ -35,7 +35,7 @@ export function Logo() {
         />
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="font-display text-lg font-extrabold tracking-tight text-white">
+        <span className="font-display text-[16px] font-extrabold tracking-tight text-white min-[400px]:text-lg">
           AFD HABITAT
         </span>
         <span className="hidden text-[11px] font-medium text-slate-300 sm:block">

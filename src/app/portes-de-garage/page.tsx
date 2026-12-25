@@ -17,6 +17,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
 import { PortesGarageFinitionsEditorial } from "@/components/sections/PortesGarageFinitionsEditorial";
@@ -231,7 +232,10 @@ export default function PortesGaragePage() {
             </ul>
             <div className="flex flex-col items-start gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
+                <Link
+                  href={`/demande-de-devis/?projet=${data.projectParam}`}
+                  data-sticky-cta-trigger="true"
+                >
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -748,6 +752,10 @@ export default function PortesGaragePage() {
       {/* Niveau 7 : Réassurance & conversion */}
       <FaqSection title={data.faqTitle} items={data.faq} />
       <CtaBand title={data.ctaTitle} ctaLabel={data.ctaLabel} />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href={`/demande-de-devis/?projet=${data.projectParam}`}
+      />
     </>
   );
 }

@@ -14,7 +14,7 @@ export function DecorsMetalCallout() {
         <div className="grid items-stretch lg:grid-cols-12">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-alt lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
             <Image
-              src={images.decorsMetalVegetal}
+              src={images.decorsMetalCallout}
               alt="Motif végétal découpé au laser sur panneau métallique thermolaqué AFD"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"

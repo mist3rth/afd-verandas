@@ -48,7 +48,10 @@ export function ProductGrid() {
       >
         {orderedProduits.map((item) =>
           item.locomotive ? (
-            <Card key={item.id} className="group flex flex-col overflow-hidden">
+            <Card
+              key={item.id}
+              className="group relative flex cursor-pointer flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md focus-within:ring-2 focus-within:ring-brand/40 focus-within:ring-offset-2"
+            >
               <div className="relative aspect-[3/2] w-full overflow-hidden bg-surface-alt sm:aspect-[16/10]">
                 <Image
                   src={item.image}
@@ -56,11 +59,11 @@ export function ProductGrid() {
                   fill
                   sizes="(min-width: 768px) 50vw, 85vw"
                   quality={75}
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className={`object-cover ${item.imageClassName ?? ""} transition-transform duration-300 group-hover:scale-[1.02]`}
                 />
               </div>
               <CardHeader>
-                <CardTitle className="text-lg sm:text-xl">
+                <CardTitle className="text-lg transition-colors group-hover:text-brand sm:text-xl">
                   {item.titre}
                 </CardTitle>
                 <CardDescription className="text-sm sm:text-base">
@@ -70,15 +73,21 @@ export function ProductGrid() {
               <CardFooter className="mt-auto">
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0"
                 >
                   <span>Découvrir cette gamme</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </CardFooter>
             </Card>
           ) : (
-            <Card key={item.id} className="group flex flex-col overflow-hidden">
+            <Card
+              key={item.id}
+              className="group relative flex cursor-pointer flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md focus-within:ring-2 focus-within:ring-brand/40 focus-within:ring-offset-2"
+            >
               <div className="relative aspect-[3/2] w-full overflow-hidden bg-surface-alt">
                 <Image
                   src={item.image}
@@ -86,11 +95,13 @@ export function ProductGrid() {
                   fill
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 85vw"
                   quality={75}
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className={`object-cover ${item.imageClassName ?? ""} transition-transform duration-300 group-hover:scale-[1.02]`}
                 />
               </div>
               <CardHeader className="pb-3">
-                <CardTitle>{item.titre}</CardTitle>
+                <CardTitle className="transition-colors group-hover:text-brand">
+                  {item.titre}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 pb-4">
                 <CardDescription>{item.accroche}</CardDescription>
@@ -98,10 +109,13 @@ export function ProductGrid() {
               <CardFooter>
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0"
                 >
                   <span>Découvrir cette gamme</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </CardFooter>
             </Card>

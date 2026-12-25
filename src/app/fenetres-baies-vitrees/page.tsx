@@ -19,6 +19,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FenetresFinitionsEditorial } from "@/components/sections/FenetresFinitionsEditorial";
 import { PageBanner } from "@/components/sections/PageBanner";
@@ -194,7 +195,7 @@ export default function FenetresBaiesPage() {
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden rounded-2xl border border-border lg:col-span-7">
             <Image
-              src={images.fenetresBaiesHero}
+              src={images.fenetresBaiesVueEnsemble}
               alt="Maison contemporaine équipée d'une grande baie vitrée coulissante et de fenêtres aluminium gris anthracite AFD"
               fill
               priority
@@ -223,7 +224,10 @@ export default function FenetresBaiesPage() {
             </ul>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
+                <Link
+                  href={`/demande-de-devis/?projet=${data.projectParam}`}
+                  data-sticky-cta-trigger="true"
+                >
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -763,6 +767,10 @@ export default function FenetresBaiesPage() {
       {/* Niveau 7 : Réassurance & conversion */}
       <FaqSection title={data.faqTitle} items={data.faq} />
       <CtaBand title={data.ctaTitle} ctaLabel={data.ctaLabel} />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href={`/demande-de-devis/?projet=${data.projectParam}`}
+      />
     </>
   );
 }

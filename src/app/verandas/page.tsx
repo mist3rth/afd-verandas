@@ -19,6 +19,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
@@ -190,7 +191,7 @@ export default function VerandasPage() {
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden rounded-2xl border border-border lg:col-span-7">
             <Image
-              src={images.verandaInterieur}
+              src={images.verandaVueEnsemble}
               alt="Salon lumineux dans une véranda aluminium toiture plate AFD ouverte sur un jardin"
               fill
               priority
@@ -225,7 +226,10 @@ export default function VerandasPage() {
             </ul>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href="/demande-de-devis/?projet=veranda">
+                <Link
+                  href="/demande-de-devis/?projet=veranda"
+                  data-sticky-cta-trigger="true"
+                >
                   <span>Demander mon devis gratuit</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -755,6 +759,10 @@ export default function VerandasPage() {
       <CtaBand
         title="Estimez votre projet véranda avec un technicien-conseil"
         ctaLabel="Demander mon devis gratuit"
+      />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href="/demande-de-devis/?projet=veranda"
       />
     </>
   );

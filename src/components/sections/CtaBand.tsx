@@ -18,7 +18,7 @@ const wavyLines = [
 ] as const;
 
 const secondaryBtnClass =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[12px] font-semibold text-ink shadow-sm transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:text-sm";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-[12px] font-semibold text-ink shadow-sm transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:h-12 sm:px-6 sm:py-0 sm:text-base";
 
 export function CtaBand({
   title = "Parlons de votre projet sur-mesure",
@@ -37,12 +37,13 @@ export function CtaBand({
 
   return (
     <section
+      data-cta-band="true"
       aria-label="Demande de devis"
       className="bg-surface px-4 py-12 sm:px-[30px] sm:py-16"
     >
       <div className="relative isolate overflow-hidden rounded-[24px] bg-[#14171c] text-white shadow-xl sm:rounded-[28px]">
         <Image
-          src={images.maisonContemporaine}
+          src={images.ctaBandBg}
           alt=""
           aria-hidden="true"
           fill
@@ -52,7 +53,7 @@ export function CtaBand({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#111419]/92 via-[#111419]/78 to-[#111419]/65"
+          className="absolute inset-0 bg-gradient-to-r from-[#111419]/46 via-[#111419]/39 to-[#111419]/32"
         />
         <svg
           aria-hidden="true"
@@ -82,7 +83,7 @@ export function CtaBand({
           <div className="flex shrink-0 flex-wrap items-center gap-3.5">
             <Link
               href="/demande-de-devis/"
-              className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-[13px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:text-sm"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:h-12 sm:px-6 sm:py-0 sm:text-base"
             >
               {ctaLabel}
             </Link>

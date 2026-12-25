@@ -693,9 +693,9 @@ export const menuiseriesPages = {
     bannerDescription:
       "Des décors dans votre vie avec nos motifs sur métal : personnalisez votre portail, votre garde-corps ou votre brise-vue grâce à notre large choix de découpes laser et de coloris.",
     projectParam: "decors_metal",
-    image: images.decorsMetalVegetal,
+    image: images.decorsMetalHero,
     imageAlt:
-      "Panneau métallique thermolaqué à motif végétal découpé au laser AFD pour brise-vue ou portail",
+      "Garde-corps extérieur en métal thermolaqué gris anthracite à panneau décoratif végétal découpé au laser AFD sur terrasse contemporaine",
     introTitle: "Des décors dans votre vie avec nos motifs sur métal",
     introText:
       "Personnalisez vos menuiseries extérieures et ouvrages métalliques avec notre collection de décors découpés sur métal. Créez votre propre portail, garde-corps ou brise-vue et choisissez la teinte idéale parmi notre nuancier AFD.",

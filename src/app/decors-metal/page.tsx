@@ -18,6 +18,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalFinitionsEditorial } from "@/components/sections/DecorsMetalFinitionsEditorial";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
@@ -250,7 +251,7 @@ export default function DecorsMetalPage() {
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden rounded-2xl border border-border lg:col-span-7">
             <Image
-              src={data.image}
+              src={images.decorsMetalVueEnsemble}
               alt={data.imageAlt}
               fill
               priority
@@ -279,7 +280,10 @@ export default function DecorsMetalPage() {
             </ul>
             <div className="flex flex-col items-start gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
+                <Link
+                  href={`/demande-de-devis/?projet=${data.projectParam}`}
+                  data-sticky-cta-trigger="true"
+                >
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -358,7 +362,7 @@ export default function DecorsMetalPage() {
             {/* Colonne droite : photo plein cadre + encart sombre flottant +45 motifs */}
             <div className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl border border-border bg-ink shadow-sm lg:col-span-6 lg:min-h-full">
               <Image
-                src={images.clotureBriseVueAlu}
+                src={images.decorsMetalDecoupeLaser}
                 alt="Clôture et panneau brise-vue aluminium thermolaqué AFD délimitant un jardin contemporain"
                 fill
                 sizes="(min-width: 1024px) 48vw, 100vw"
@@ -902,6 +906,10 @@ export default function DecorsMetalPage() {
       {/* Niveau 7 : Réassurance & conversion */}
       <FaqSection title={data.faqTitle} items={data.faq} />
       <CtaBand title={data.ctaTitle} ctaLabel={data.ctaLabel} />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href={`/demande-de-devis/?projet=${data.projectParam}`}
+      />
     </>
   );
 }

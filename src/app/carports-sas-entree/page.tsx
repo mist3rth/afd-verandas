@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CarportsSasFinitionsEditorial } from "@/components/sections/CarportsSasFinitionsEditorial";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
@@ -219,7 +220,10 @@ export default function CarportsSasPage() {
             </ul>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
+                <Link
+                  href={`/demande-de-devis/?projet=${data.projectParam}`}
+                  data-sticky-cta-trigger="true"
+                >
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -741,6 +745,10 @@ export default function CarportsSasPage() {
       <DecorsMetalCallout />
       <FaqSection title={data.faqTitle} items={data.faq} />
       <CtaBand title={data.ctaTitle} ctaLabel={data.ctaLabel} />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href={`/demande-de-devis/?projet=${data.projectParam}`}
+      />
     </>
   );
 }

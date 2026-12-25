@@ -4,7 +4,7 @@ import { siege } from "@/content/agences";
 
 export function UniverseSwitcher() {
   return (
-    <div className="border-b border-white/10 bg-[#0b0f17] text-slate-300">
+    <div className="hidden border-b border-white/10 bg-[#0b0f17] text-slate-300 sm:block">
       <div className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs sm:px-[30px]">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <span className="inline-flex items-center gap-2 font-bold text-white">

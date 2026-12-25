@@ -12,11 +12,11 @@ export function ShowroomsList({ showHeading = true }: { showHeading?: boolean })
       <article
         key={agence.id}
         id={agence.id}
-        className="group grid grid-cols-1 overflow-hidden rounded-3xl border border-border/80 bg-card p-3 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md sm:grid-cols-[1.15fr_1fr] sm:items-stretch sm:gap-4 sm:p-4"
+        className="group relative grid cursor-pointer grid-cols-1 overflow-hidden rounded-3xl border border-border/80 bg-card p-3 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md focus-within:ring-2 focus-within:ring-brand/40 focus-within:ring-offset-2 sm:grid-cols-[1.15fr_1fr] sm:items-stretch sm:gap-4 sm:p-4"
       >
         <div className="flex flex-col justify-between gap-4 p-3 sm:p-2">
           <div>
-            <h3 className="font-display text-xl font-extrabold leading-snug text-ink">
+            <h3 className="font-display text-xl font-extrabold leading-snug text-ink transition-colors group-hover:text-brand">
               {agence.nom}
             </h3>
             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
@@ -26,7 +26,7 @@ export function ShowroomsList({ showHeading = true }: { showHeading?: boolean })
 
           <Link
             href={`/showrooms/agence/${agence.id}/`}
-            className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-hover focus-visible:outline-none after:absolute after:inset-0"
           >
             <span>Découvrir le showroom</span>
             <ArrowRight

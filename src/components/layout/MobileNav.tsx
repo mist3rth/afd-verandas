@@ -7,7 +7,7 @@ import { ArrowRight, ChevronDown, Home, Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { menuiseriesSubItems } from "@/content/site";
 import { cn, isPathActive, scrollPageToTop } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetClose,
@@ -64,15 +64,13 @@ export function MobileNav() {
           <SheetClose asChild>
             <Link
               href="/demande-de-devis/"
-              className="group inline-flex min-w-0 flex-1 items-center justify-between gap-2 rounded-full bg-brand py-2 pr-2 pl-4 font-display text-[13px] font-extrabold text-white shadow-sm transition-all duration-200 hover:bg-brand-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-sm"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-w-0 flex-1 text-[14px] sm:text-base"
+              )}
             >
-              <span className="truncate">Demander mon devis gratuit</span>
-              <span
-                aria-hidden="true"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover:translate-x-0.5"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
+              <span className="truncate">Demander mon devis</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </SheetClose>
 

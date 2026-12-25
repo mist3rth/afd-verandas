@@ -12,6 +12,7 @@ import { ShowroomsList } from "@/components/sections/ShowroomsList";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FeaturedBlogArticle } from "@/components/sections/FeaturedBlogArticle";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 
 export const metadata = buildMetadata({
   title: "AFD Habitat — Vérandas, Pergolas & Menuiseries Aluminium sur-mesure",
@@ -35,6 +36,7 @@ export default function HomePage() {
       <FaqSection items={faqGenerale} />
       <FeaturedBlogArticle />
       <CtaBand />
+      <MobileStickyCta />
     </>
   );
 }

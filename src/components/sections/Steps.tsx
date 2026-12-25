@@ -82,7 +82,7 @@ export function Steps() {
             <AnimatedUnderline variant="arc">
               Un interlocuteur unique
             </AnimatedUnderline>
-            , de l&apos;esquisse à la réception
+            {" "}de l&apos;esquisse à la réception
           </h2>
         </div>
 

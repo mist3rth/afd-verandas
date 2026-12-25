@@ -19,6 +19,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
 import { VoletsBsoFinitionsEditorial } from "@/components/sections/VoletsBsoFinitionsEditorial";
@@ -233,7 +234,10 @@ export default function VoletsBsoPage() {
             </ul>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button asChild size="lg">
-                <Link href={`/demande-de-devis/?projet=${data.projectParam}`}>
+                <Link
+                  href={`/demande-de-devis/?projet=${data.projectParam}`}
+                  data-sticky-cta-trigger="true"
+                >
                   <span>{data.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -310,7 +314,7 @@ export default function VoletsBsoPage() {
 
             <div className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl border border-border bg-ink shadow-sm lg:col-span-6 lg:min-h-full">
               <Image
-                src={images.bsoLamesOrientables}
+                src={images.bsoConfortEte}
                 alt="Brise-soleil orientables aluminium gris anthracite RAL 7016 à lames inclinées filtrant la chaleur devant une grande baie vitrée"
                 fill
                 sizes="(min-width: 1024px) 48vw, 100vw"
@@ -915,6 +919,10 @@ export default function VoletsBsoPage() {
       {/* Niveau 7 : Réassurance & conversion */}
       <FaqSection title={data.faqTitle} items={data.faq} />
       <CtaBand title={data.ctaTitle} ctaLabel={data.ctaLabel} />
+      <MobileStickyCta
+        triggerSelector='[data-sticky-cta-trigger="true"]'
+        href={`/demande-de-devis/?projet=${data.projectParam}`}
+      />
     </>
   );
 }
