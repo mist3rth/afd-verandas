@@ -36,7 +36,7 @@ export function UniverseSwitcher() {
           </span>
 
           <Link
-            href="/#footer-sav"
+            href="/sav/"
             className="hidden text-slate-300 transition-colors hover:text-white sm:inline"
           >
             Espace SAV

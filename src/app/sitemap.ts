@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.55,
     })),
     { path: "/demande-de-devis/", priority: 0.8 },
+    { path: "/sav/", priority: 0.7 },
     { path: "/mentions-legales/", priority: 0.2 },
     { path: "/confidentialite/", priority: 0.2 },
   ];

@@ -282,8 +282,12 @@ export function MobileNav() {
           <div className="mt-2 flex flex-col gap-1 border-t border-border pt-2">
             <SheetClose asChild>
               <Link
-                href="/#footer-sav"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface-alt hover:text-ink"
+                href="/sav/"
+                aria-current={isPathActive(pathname, "/sav/") ? "page" : undefined}
+                className={mobileLinkClass(
+                  isPathActive(pathname, "/sav/"),
+                  "rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-ink"
+                )}
               >
                 Espace SAV
               </Link>

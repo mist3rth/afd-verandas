@@ -344,7 +344,7 @@ export default function VerandasPage() {
         </div>
       </section>
 
-      {/* Niveau 3 : Trois architectures adaptées à votre maison (Option 1) */}
+      {/* Niveau 3 : Diverses architectures adaptées à votre maison (Option 1) */}
       <section
         aria-labelledby="architectures-title"
         className="w-full px-4 py-16 sm:px-[30px] sm:py-20"
@@ -357,7 +357,7 @@ export default function VerandasPage() {
             id="architectures-title"
             className="font-display text-[22px] leading-snug font-extrabold tracking-tight text-ink sm:text-4xl sm:leading-[2.5rem]"
           >
-            Trois architectures adaptées à votre maison
+            Diverses architectures adaptées à votre maison
           </h2>
           <p className="text-base text-muted leading-relaxed">
             Chaque façade et chaque usage appellent une ligne architecturale

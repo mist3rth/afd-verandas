@@ -168,7 +168,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/showrooms/"
+                  href="/sav/"
                   className="transition-colors hover:text-white hover:underline underline-offset-4"
                 >
                   Service Après-Vente (SAV)

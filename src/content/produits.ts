@@ -47,6 +47,8 @@ import carportLedRechargeVe from "@/assets/images/carport-led-recharge-ve.jpg";
 import maisonContemporaine from "@/assets/images/maison-contemporaine.jpg";
 import ctaBandBg from "@/assets/images/cta-band-bg.jpg";
 import departementCardBg from "@/assets/images/departement-card-bg.jpg";
+import agencesDirectBg from "@/assets/images/agences-direct-bg.jpg";
+import savEntretienOuvrages from "@/assets/images/sav-entretien-ouvrages.jpg";
 import porteEntree from "@/assets/images/porte-entree.jpg";
 import porteEntreeHome from "@/assets/images/porte-entree-home.jpg";
 import porteEntreeHero from "@/assets/images/porte-entree-hero.jpg";
@@ -171,6 +173,8 @@ export const images = {
   maisonContemporaine,
   ctaBandBg,
   departementCardBg,
+  agencesDirectBg,
+  savEntretienOuvrages,
   porteEntree,
   porteEntreeHome,
   porteEntreeHero,

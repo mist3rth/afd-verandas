@@ -156,7 +156,7 @@ export function CustomSelect({
     <div
       ref={containerRef}
       onKeyDown={handleKeyDown}
-      className={`relative ${className}`}
+      className={`relative min-w-0 max-w-full ${className}`}
     >
       <input type="hidden" name={name} value={value} />
 
@@ -174,9 +174,9 @@ export function CustomSelect({
         aria-invalid={ariaInvalid}
         aria-describedby={ariaDescribedBy}
         onClick={() => (open ? setOpen(false) : openMenu())}
-        className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-card pl-3.5 pr-4 py-2 text-left text-base text-ink transition-colors hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="flex h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-card pl-3.5 pr-4 py-2 text-left text-base text-ink transition-colors hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <span className="truncate">{selectedOption?.label ?? ""}</span>
+        <span className="min-w-0 flex-1 truncate">{selectedOption?.label ?? ""}</span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
             open ? "rotate-180 text-brand" : ""
@@ -228,7 +228,7 @@ export function CustomSelect({
                         : "text-ink hover:bg-surface-alt"
                   }`}
                 >
-                  <span className="truncate">{opt.label}</span>
+                  <span className="min-w-0 flex-1 truncate">{opt.label}</span>
                   {isSelected ? (
                     <Check
                       className="h-4 w-4 shrink-0 text-brand"

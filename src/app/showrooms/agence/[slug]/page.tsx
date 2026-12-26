@@ -163,7 +163,7 @@ export default async function ShowroomAgencePage({
               <div className="flex flex-col gap-2.5 pt-3">
                 <Button asChild size="lg" className="w-full">
                   <Link href="/demande-de-devis/">
-                    <span>Mon devis gratuit</span>
+                    <span>Demander mon devis</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>

@@ -62,7 +62,7 @@ export default function DemandeDeDevisPage() {
           {/* Colonne gauche : photo showroom plein cadre + 3 cartes blanches superposées */}
           <aside
             aria-label="Coordonnées directes AFD"
-            className="relative flex min-h-[520px] flex-col justify-end overflow-hidden rounded-3xl border border-border bg-ink shadow-sm lg:col-span-5 lg:min-h-full"
+            className="order-2 relative flex min-h-[520px] min-w-0 flex-col justify-end overflow-hidden rounded-3xl border border-border bg-ink shadow-sm lg:order-1 lg:col-span-5 lg:min-h-full"
           >
             <Image
               src={images.accueilDossierShowroom}
@@ -92,7 +92,7 @@ export default function DemandeDeDevisPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-muted">{label}</p>
-                    <p className="mt-0.5 text-sm font-bold leading-snug text-ink">
+                    <p className="mt-0.5 break-words text-sm font-bold leading-snug text-ink">
                       {value}
                     </p>
                   </div>
@@ -102,7 +102,7 @@ export default function DemandeDeDevisPage() {
           </aside>
 
           {/* Colonne droite : formulaire de devis */}
-          <div className="lg:col-span-7">
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-7">
             <Suspense
               fallback={
                 <div className="rounded-3xl border border-border bg-card p-8 text-sm text-muted">
@@ -117,7 +117,7 @@ export default function DemandeDeDevisPage() {
 
         {/* Bande compacte 2 volets sous le bloc principal */}
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-7 lg:col-span-5">
+          <div className="min-w-0 rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-7 lg:col-span-5">
             <h2 className="font-display text-lg font-extrabold text-ink">
               Ce qui est inclus gratuitement
             </h2>
@@ -134,36 +134,52 @@ export default function DemandeDeDevisPage() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-7 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-extrabold text-ink">
-                Nos 4 agences en direct
-              </h2>
-              <Link
-                href="/showrooms/"
-                className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline underline-offset-4"
-              >
-                <span>Voir les showrooms</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="relative min-w-0 overflow-hidden rounded-3xl border border-border bg-ink p-6 shadow-xs sm:p-7 lg:col-span-7">
+            <Image
+              src={images.agencesDirectBg}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              quality={75}
+              className="object-cover object-center"
+              aria-hidden="true"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-ink/70"
+            />
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {agences.map((agence) => (
-                <div
-                  key={agence.id}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-surface/60 px-4 py-3 text-sm"
+            <div className="relative z-10">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-lg font-extrabold text-white">
+                  Nos 4 agences en direct
+                </h2>
+                <Link
+                  href="/showrooms/"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-white/90 hover:text-white hover:underline underline-offset-4"
                 >
-                  <p className="font-semibold text-ink">{agence.ville}</p>
-                  <a
-                    href={`tel:${agence.telephoneE164}`}
-                    className="mt-1 inline-flex items-center gap-1.5 font-bold text-brand hover:underline underline-offset-4"
+                  <span>Voir les showrooms</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {agences.map((agence) => (
+                  <div
+                    key={agence.id}
+                    className="flex flex-col justify-between rounded-2xl border border-white/20 bg-white/95 px-4 py-3 text-sm shadow-sm backdrop-blur-xs"
                   >
-                    <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{agence.telephone}</span>
-                  </a>
-                </div>
-              ))}
+                    <p className="font-semibold text-ink">{agence.ville}</p>
+                    <a
+                      href={`tel:${agence.telephoneE164}`}
+                      className="mt-1 inline-flex items-center gap-1.5 font-bold text-brand hover:underline underline-offset-4"
+                    >
+                      <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{agence.telephone}</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

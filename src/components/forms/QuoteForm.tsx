@@ -107,7 +107,7 @@ export function QuoteForm() {
   const errors = state.status === "error" ? state.fieldErrors : {};
 
   return (
-    <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-9">
+    <div className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-9">
       <div className="mb-6">
         <h2 className="font-display text-xl font-extrabold text-ink">
           Décrivez votre projet
@@ -147,7 +147,7 @@ export function QuoteForm() {
         ) : null}
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="prenom">
               Prénom
               <RequiredMark />
@@ -165,7 +165,7 @@ export function QuoteForm() {
             <FieldError id="err-prenom" message={errors.prenom} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="nom">
               Nom
               <RequiredMark />
@@ -183,7 +183,7 @@ export function QuoteForm() {
             <FieldError id="err-nom" message={errors.nom} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="email">
               E-mail
               <RequiredMark />
@@ -202,7 +202,7 @@ export function QuoteForm() {
             <FieldError id="err-email" message={errors.email} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="telephone">
               Téléphone
               <RequiredMark />
@@ -221,7 +221,7 @@ export function QuoteForm() {
             <FieldError id="err-telephone" message={errors.telephone} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="code_postal">
               Code postal du projet
               <RequiredMark />
@@ -241,7 +241,7 @@ export function QuoteForm() {
             <FieldError id="err-cp" message={errors.code_postal} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="ville">
               Commune
               <RequiredMark />
@@ -250,7 +250,7 @@ export function QuoteForm() {
               id="ville"
               name="ville"
               autoComplete="address-level2"
-              placeholder="Votre commune"
+              placeholder="Ex. : La Châtre"
               required
               aria-invalid={Boolean(errors.ville)}
               aria-describedby={errors.ville ? "err-ville" : undefined}
@@ -259,7 +259,7 @@ export function QuoteForm() {
             <FieldError id="err-ville" message={errors.ville} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="type_projet">
               Type de projet
               <RequiredMark />
@@ -277,7 +277,7 @@ export function QuoteForm() {
             <FieldError id="err-projet" message={errors.type_projet} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="ampleur_estimee">
               Surface ou ampleur estimée
               <RequiredMark />
@@ -348,9 +348,9 @@ export function QuoteForm() {
           type="submit"
           size="lg"
           disabled={isPending}
-          className="h-12 w-full rounded-xl text-base font-bold"
+          className="h-auto min-h-12 w-full rounded-xl px-4 py-3 text-sm font-bold sm:h-12 sm:px-6 sm:py-0 sm:text-base"
         >
-          {isPending ? "Envoi en cours..." : "Recevoir mon étude & devis gratuits"}
+          {isPending ? "Envoi en cours..." : "Recevoir mon devis gratuit"}
         </Button>
       </form>
     </div>
