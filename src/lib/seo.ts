@@ -28,6 +28,13 @@ type MetadataInput = {
   noIndex?: boolean;
 };
 
+export const DEFAULT_OG_IMAGE = {
+  url: "/og-afd-habitat.jpg",
+  width: 1200,
+  height: 630,
+  alt: "AFD Habitat — Vérandas 4 saisons, Pergolas bioclimatiques et Menuiseries Aluminium sur-mesure",
+} as const;
+
 export function buildMetadata({
   title,
   description,
@@ -46,11 +53,13 @@ export function buildMetadata({
       siteName: site.siteName,
       locale: site.locale,
       type: "website",
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [DEFAULT_OG_IMAGE.url],
     },
     robots: !ALLOW_INDEXING || noIndex
       ? NO_INDEX_ROBOTS

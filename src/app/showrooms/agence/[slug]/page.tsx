@@ -228,7 +228,7 @@ export default async function ShowroomAgencePage({
                   </p>
                   <Link
                     href={`/showrooms/${dept.slug}/`}
-                    className="inline-flex w-fit items-center gap-1.5 font-semibold text-white transition-colors group-hover:text-[#ff8a92] group-hover:underline underline-offset-4 focus-visible:outline-none after:absolute after:inset-0 after:z-10"
+                    className="inline-flex w-fit items-center gap-1.5 font-semibold text-red-500 transition-colors group-hover:text-red-400 group-hover:underline underline-offset-4 focus-visible:outline-none after:absolute after:inset-0 after:z-10"
                   >
                     <span>Voir la page locale</span>
                     <ArrowRight

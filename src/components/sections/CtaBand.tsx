@@ -70,7 +70,7 @@ export function CtaBand({
           <ellipse cx="485" cy="300" rx="60" ry="28" stroke="currentColor" strokeWidth="1" />
         </svg>
 
-        <div className="relative z-10 flex flex-col items-start justify-between gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:flex-row lg:items-center lg:gap-12 lg:px-14 lg:py-[72px]">
+        <div className="relative z-10 flex flex-col items-start justify-between gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:px-14 lg:py-[72px] xl:flex-row xl:items-center xl:gap-12">
           <div className="max-w-xl space-y-4">
             <h2 className="font-display text-[22px] leading-snug font-extrabold tracking-tight text-white sm:text-4xl sm:leading-[1.12] lg:text-[2.6rem]">
               {title}
