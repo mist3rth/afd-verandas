@@ -9,7 +9,6 @@ import {
 } from "@/content/departements";
 import { produits } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -68,9 +67,6 @@ export default async function DepartementPage({
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Spécificités locales + 8 gammes */}
           <div className="space-y-6 lg:col-span-7">
-            <Badge>
-              Intervention directe · Département {dept.code}
-            </Badge>
             <h2 className="font-display text-[22px] leading-snug font-extrabold text-ink sm:text-3xl sm:leading-9">
               {dept.specificitesTitre}
             </h2>
@@ -96,7 +92,7 @@ export default async function DepartementPage({
 
             <div className="pt-2">
               <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted">
-                Nos 8 gammes disponibles {dept.preposition}
+                Nos gammes disponibles {dept.preposition}
               </p>
               <div className="flex flex-wrap gap-2">
                 {produits.map((p) => (
@@ -115,10 +111,7 @@ export default async function DepartementPage({
           {/* Agence de rattachement */}
           <Card className="lg:col-span-5">
             <CardHeader>
-              <Badge variant="neutral" className="w-fit">
-                Votre agence de rattachement
-              </Badge>
-              <CardTitle className="mt-2 text-xl">{agence.nom}</CardTitle>
+              <CardTitle className="text-xl">{agence.nom}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <p className="flex items-start gap-2.5 text-ink">
@@ -158,12 +151,12 @@ export default async function DepartementPage({
               <div className="flex flex-wrap gap-2.5 pt-2">
                 <Button asChild size="sm">
                   <Link href="/demande-de-devis/">
-                    <span>Demander une étude 3D</span>
+                    <span>Demander mon devis</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button asChild size="sm" variant="outline">
-                  <Link href={`/showrooms/#${agence.id}`}>
+                  <Link href={`/showrooms/agence/${agence.id}/`}>
                     Voir la fiche showroom
                   </Link>
                 </Button>
