@@ -64,11 +64,11 @@ export function RalFanDeck() {
   const active = ralSwatches[activeIndex] ?? ralSwatches[0];
 
   return (
-    <div className="mt-6 flex flex-col gap-4 border-t border-border/70 pt-5 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mt-6 flex flex-row items-end justify-between gap-3 border-t border-border/70 pt-5 sm:gap-4">
       <div
         role="group"
         aria-label="Nuancier de teintes RAL phares"
-        className="relative h-20 w-28 shrink-0 pl-2"
+        className="relative h-20 w-24 shrink-0 pl-1 sm:w-28 sm:pl-2"
       >
         {ralSwatches.map((swatch, idx) => {
           const isActive = idx === activeIndex;
@@ -114,7 +114,7 @@ export function RalFanDeck() {
         })}
       </div>
 
-      <div className="min-w-0 space-y-1 sm:text-right">
+      <div className="min-w-0 flex-1 space-y-1 text-right">
         <div className="inline-flex items-center gap-2">
           <span
             aria-hidden="true"

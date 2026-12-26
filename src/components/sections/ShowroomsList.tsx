@@ -41,7 +41,7 @@ export function ShowroomsList({ showHeading = true }: { showHeading?: boolean })
             src={media.image}
             alt={media.alt}
             fill
-            sizes="(min-width: 768px) 25vw, 85vw"
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 85vw"
             quality={75}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
@@ -75,13 +75,13 @@ export function ShowroomsList({ showHeading = true }: { showHeading?: boolean })
       {showHeading ? (
         <MobileCarousel
           ariaLabel="Nos 4 showrooms AFD"
-          desktopGridClassName="sm:grid-cols-1 md:grid-cols-2"
+          desktopGridClassName="sm:grid-cols-1 lg:grid-cols-2"
           className="mt-10"
         >
           {cards}
         </MobileCarousel>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">{cards}</div>
+        <div className="grid gap-6 lg:grid-cols-2">{cards}</div>
       )}
     </section>
   );

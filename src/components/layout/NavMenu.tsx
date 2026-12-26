@@ -90,7 +90,7 @@ export function NavMenu() {
   return (
     <nav
       aria-label="Navigation principale"
-      className="hidden items-center gap-6 lg:flex"
+      className="hidden items-center gap-6 xl:flex"
     >
       <Link
         href="/"

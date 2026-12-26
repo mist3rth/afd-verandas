@@ -482,16 +482,18 @@ export default function VoletsBsoPage() {
 
               <div className="flex flex-col justify-between p-7 sm:col-span-7 sm:p-8">
                 <div>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white"
-                  >
-                    <ShieldCheck className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 font-display text-2xl font-extrabold text-ink">
-                    Volet roulant intégré dans votre véranda
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  <div className="flex items-center gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+                    >
+                      <ShieldCheck className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-[16px] leading-snug font-extrabold text-ink min-[400px]:text-xl sm:text-2xl">
+                      Volet roulant intégré dans votre véranda
+                    </h3>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                     Le volet roulant intégré s&apos;adapte parfaitement à
                     l&apos;architecture de votre véranda en toute discrétion
                     pour doser l&apos;ensoleillement souhaité et sécuriser votre
@@ -535,16 +537,18 @@ export default function VoletsBsoPage() {
 
               <div className="flex flex-col justify-between p-7 sm:col-span-7 sm:p-8">
                 <div>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
-                  >
-                    <Blinds className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 font-display text-2xl font-extrabold text-ink">
-                    Stores intérieurs sur-mesure pour véranda
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  <div className="flex items-center gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white"
+                    >
+                      <Blinds className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-[16px] leading-snug font-extrabold text-ink min-[400px]:text-xl sm:text-2xl">
+                      Stores intérieurs sur-mesure pour véranda
+                    </h3>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                     Régulez l&apos;ensoleillement et gagnez en intimité à
                     l&apos;intérieur de votre véranda grâce à un store conçu au
                     millimètre selon la taille, la texture, la couleur et les

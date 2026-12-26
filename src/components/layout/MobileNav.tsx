@@ -45,7 +45,7 @@ export function MobileNav() {
           ref={triggerRef}
           variant="outline"
           size="icon"
-          className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white lg:hidden"
+          className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white xl:hidden"
           aria-label="Ouvrir le menu de navigation"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />

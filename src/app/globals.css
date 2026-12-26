@@ -200,8 +200,15 @@ html.lenis body {
   will-change: transform;
 }
 
-.infrared-card:hover .infrared-wave,
-.infrared-card:hover .infrared-core {
+@media (min-width: 1024px) {
+  .infrared-card:hover .infrared-wave,
+  .infrared-card:hover .infrared-core {
+    animation-play-state: paused;
+  }
+}
+
+.infrared-card[data-active="true"] .infrared-wave,
+.infrared-card[data-active="true"] .infrared-core {
   animation-play-state: paused;
 }
 
