@@ -11,7 +11,7 @@ import {
   ThermometerSnowflake,
   Volume2,
 } from "lucide-react";
-import { brochures } from "@/content/brochures";
+import { brochures, fascicules } from "@/content/brochures";
 import { menuiseriesPages } from "@/content/menuiseries-pages";
 import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
@@ -566,8 +566,8 @@ export default function PortesEntreePage() {
             </div>
 
             <a
-              href={brochure.href}
-              download={brochure.filename}
+              href={fascicules["portes-entree"].href}
+              download={fascicules["portes-entree"].filename}
               className="inline-flex items-center gap-2 text-sm font-bold text-brand underline-offset-4 hover:underline"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -639,7 +639,10 @@ export default function PortesEntreePage() {
               </p>
             </div>
             <Button asChild variant="outline" size="sm" className="shrink-0">
-              <a href={brochure.href} download={brochure.filename}>
+              <a
+                href={fascicules["portes-entree"].href}
+                download={fascicules["portes-entree"].filename}
+              >
                 <FileDown className="h-4 w-4 text-brand" aria-hidden="true" />
                 <span>Consulter le fascicule Portes (PDF)</span>
               </a>

@@ -12,7 +12,7 @@ import {
   ThermometerSnowflake,
   Wind,
 } from "lucide-react";
-import { brochures } from "@/content/brochures";
+import { brochures, fascicules } from "@/content/brochures";
 import { menuiseriesPages } from "@/content/menuiseries-pages";
 import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
@@ -427,7 +427,10 @@ export default function VoletsBsoPage() {
             </p>
           </div>
           <Button asChild variant="outline" size="sm" className="shrink-0">
-            <a href={brochure.href} download={brochure.filename}>
+            <a
+              href={fascicules["volets-bso"].href}
+              download={fascicules["volets-bso"].filename}
+            >
               <FileDown className="h-4 w-4 text-brand" aria-hidden="true" />
               <span>Consulter le fascicule Volets &amp; BSO (PDF)</span>
             </a>

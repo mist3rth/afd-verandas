@@ -91,6 +91,6 @@ export function routeLead(input: QuoteInput): LeadRoutingResult {
     tags: ["ZONE_STATUT=HORS_ZONE"],
     pushErp: false,
     replyTitle: "Merci pour votre intérêt envers AFD Habitat",
-    replyMessage: `Votre commune (département ${departement}) se situe en dehors des 14 départements couverts directement par nos propres équipes salariées. Afin de garantir un suivi et un SAV de qualité, nous n'assurons pas la pose sur ce secteur.`,
+    replyMessage: `Votre ville (département ${departement}) se situe en dehors des 14 départements couverts directement par nos propres équipes salariées. Afin de garantir un suivi et un SAV de qualité, nous n'assurons pas la pose sur ce secteur.`,
   };
 }

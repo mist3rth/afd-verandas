@@ -11,7 +11,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { brochures } from "@/content/brochures";
+import { brochures, fascicules } from "@/content/brochures";
 import { menuiseriesPages } from "@/content/menuiseries-pages";
 import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
@@ -430,7 +430,10 @@ export default function PortailsCloturesPage() {
             </p>
           </div>
           <Button asChild variant="outline" size="sm" className="shrink-0">
-            <a href={brochure.href} download={brochure.filename}>
+            <a
+              href={fascicules["portails-clotures"].href}
+              download={fascicules["portails-clotures"].filename}
+            >
               <FileDown className="h-4 w-4 text-brand" aria-hidden="true" />
               <span>Consulter le fascicule Portails &amp; Clôtures (PDF)</span>
             </a>

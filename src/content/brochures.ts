@@ -1,61 +1,89 @@
 export type BrochureInfo = {
   href: string;
-  filename: string;
+  filename?: string;
   label: string;
 };
 
 export const brochures = {
   verandas: {
-    href: "/pdf/brochure-verandas-afd.pdf",
-    filename: "brochure-verandas-afd.pdf",
+    href: "/pdf/brochures/Brochure-verandas-et-extensions-Afd.pdf",
+    filename: "Brochure-verandas-et-extensions-Afd.pdf",
     label: "Télécharger la brochure Vérandas (PDF)",
   },
   pergolas: {
-    href: "/pdf/brochure-pergolas-afd.pdf",
-    filename: "brochure-pergolas-afd.pdf",
+    href: "/pdf/brochures/Brochure-pergolas-Afd.pdf",
+    filename: "Brochure-pergolas-Afd.pdf",
     label: "Télécharger la brochure Pergolas (PDF)",
   },
   "fenetres-baies-vitrees": {
-    href: "/pdf/brochure-fenetres-baies-vitrees-afd.pdf",
-    filename: "brochure-fenetres-baies-vitrees-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Fenêtres & Baies (PDF)",
   },
   "portes-entree": {
-    href: "/pdf/brochure-portes-entree-afd.pdf",
-    filename: "brochure-portes-entree-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Portes d'entrée (PDF)",
   },
   "volets-bso": {
-    href: "/pdf/brochure-volets-bso-afd.pdf",
-    filename: "brochure-volets-bso-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Volets & BSO (PDF)",
   },
   "portails-clotures": {
-    href: "/pdf/brochure-portails-clotures-afd.pdf",
-    filename: "brochure-portails-clotures-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Portails & Clôtures (PDF)",
   },
   "portes-de-garage": {
-    href: "/pdf/brochure-portes-de-garage-afd.pdf",
-    filename: "brochure-portes-de-garage-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Portes de garage (PDF)",
   },
   "carports-sas-entree": {
-    href: "/pdf/brochure-carports-sas-entree-afd.pdf",
-    filename: "brochure-carports-sas-entree-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Carports & Sas (PDF)",
   },
   "decors-metal": {
-    href: "/pdf/brochure-decors-metal-afd.pdf",
-    filename: "brochure-decors-metal-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Décors métal (PDF)",
   },
   "garde-corps-escaliers": {
-    href: "/pdf/brochure-garde-corps-escaliers-afd.pdf",
-    filename: "brochure-garde-corps-escaliers-afd.pdf",
+    href: "#",
+    filename: undefined,
     label: "Télécharger la brochure Escaliers & Garde-corps (PDF)",
   },
 } as const satisfies Record<string, BrochureInfo>;
+
+export type FasciculeInfo = {
+  href: string;
+  filename: string;
+};
+
+export const fascicules = {
+  "fenetres-baies-vitrees": {
+    href: "/pdf/fascicules/fascicules-tech-fenetres-baie.pdf",
+    filename: "fascicules-tech-fenetres-baie.pdf",
+  },
+  "portes-entree": {
+    href: "/pdf/fascicules/fascicules-tech-portes.pdf",
+    filename: "fascicules-tech-portes.pdf",
+  },
+  "volets-bso": {
+    href: "/pdf/fascicules/fascicules-tech-store-bso.pdf",
+    filename: "fascicules-tech-store-bso.pdf",
+  },
+  "portails-clotures": {
+    href: "/pdf/fascicules/fascicules-tech-portail-cloture.pdf",
+    filename: "fascicules-tech-portail-cloture.pdf",
+  },
+  "decors-metal": {
+    href: "/pdf/fascicules/fascicules-tech-motifs-serigraphie.pdf",
+    filename: "fascicules-tech-motifs-serigraphie.pdf",
+  },
+} as const satisfies Record<string, FasciculeInfo>;
 
 export type BrochureKey = keyof typeof brochures;
 

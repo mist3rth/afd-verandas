@@ -93,7 +93,7 @@ function buildSavMailto(
     `• Nom & prénom : ${payload.nom}`,
     `• Téléphone : ${payload.telephone}`,
     `• E-mail : ${payload.email}`,
-    `• Code postal & commune : ${payload.ville}`,
+    `• Code postal & ville : ${payload.ville}`,
     "",
     "Description du constat :",
     payload.description,
@@ -136,7 +136,7 @@ export function SavForm() {
       nextErrors.email = "Merci d'indiquer une adresse e-mail valide.";
     }
     if (ville.length < 2) {
-      nextErrors.ville = "Merci de préciser votre code postal et commune.";
+      nextErrors.ville = "Merci de préciser votre code postal et votre ville.";
     }
     if (description.length < 10) {
       nextErrors.description =
@@ -381,7 +381,7 @@ export function SavForm() {
         </div>
 
         <div className="min-w-0 space-y-2">
-          <Label htmlFor="sav-ville">Code postal &amp; commune *</Label>
+          <Label htmlFor="sav-ville">Code postal &amp; ville *</Label>
           <Input
             id="sav-ville"
             name="ville"

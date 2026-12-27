@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Sun,
 } from "lucide-react";
-import { brochures } from "@/content/brochures";
+import { brochures, fascicules } from "@/content/brochures";
 import { menuiseriesPages } from "@/content/menuiseries-pages";
 import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
@@ -498,8 +498,8 @@ export default function DecorsMetalPage() {
             </div>
 
             <a
-              href={brochure.href}
-              download={brochure.filename}
+              href={fascicules["decors-metal"].href}
+              download={fascicules["decors-metal"].filename}
               className="inline-flex items-center gap-2 text-sm font-bold text-brand underline-offset-4 hover:underline"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -571,7 +571,10 @@ export default function DecorsMetalPage() {
               </p>
             </div>
             <Button asChild variant="outline" size="sm" className="shrink-0">
-              <a href={brochure.href} download={brochure.filename}>
+              <a
+                href={fascicules["decors-metal"].href}
+                download={fascicules["decors-metal"].filename}
+              >
                 <FileDown className="h-4 w-4 text-brand" aria-hidden="true" />
                 <span>Consulter le fascicule Décors métal (PDF)</span>
               </a>

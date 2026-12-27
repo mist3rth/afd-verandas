@@ -243,7 +243,7 @@ export function QuoteForm() {
 
           <div className="min-w-0">
             <Label htmlFor="ville">
-              Commune
+              Ville
               <RequiredMark />
             </Label>
             <Input

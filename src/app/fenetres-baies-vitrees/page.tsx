@@ -12,7 +12,7 @@ import {
   Volume2,
   Wind,
 } from "lucide-react";
-import { brochures } from "@/content/brochures";
+import { brochures, fascicules } from "@/content/brochures";
 import { menuiseriesPages } from "@/content/menuiseries-pages";
 import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
@@ -531,7 +531,10 @@ export default function FenetresBaiesPage() {
             </p>
           </div>
           <Button asChild variant="outline" size="sm" className="shrink-0">
-            <a href={brochure.href} download={brochure.filename}>
+            <a
+              href={fascicules["fenetres-baies-vitrees"].href}
+              download={fascicules["fenetres-baies-vitrees"].filename}
+            >
               <FileDown className="h-4 w-4 text-brand" aria-hidden="true" />
               <span>Consulter le fascicule Fenêtres &amp; Baies (PDF)</span>
             </a>

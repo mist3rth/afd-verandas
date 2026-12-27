@@ -47,7 +47,7 @@ export const QuoteSchema = z.object({
     .string()
     .trim()
     .regex(/^\d{5}$/, "Veuillez saisir un code postal à 5 chiffres."),
-  ville: z.string().trim().min(2, "Veuillez indiquer votre commune."),
+  ville: z.string().trim().min(2, "Veuillez indiquer votre ville."),
   type_projet: z.enum(projectTypeValues, {
     message: "Veuillez sélectionner un type de projet.",
   }),

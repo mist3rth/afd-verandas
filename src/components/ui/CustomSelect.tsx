@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 
@@ -35,6 +42,8 @@ export function CustomSelect({
 
   const [value, setValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
+  const [placement, setPlacement] = useState<"bottom" | "top">("bottom");
+  const [maxHeight, setMaxHeight] = useState(256);
   const [highlightedIndex, setHighlightedIndex] = useState(() => {
     const idx = options.findIndex((opt) => opt.value === defaultValue);
     return idx >= 0 ? idx : 0;
@@ -42,6 +51,20 @@ export function CustomSelect({
 
   const selectedOption =
     options.find((opt) => opt.value === value) ?? options[0];
+
+  const computeDropdownPosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+
+    const rect = trigger.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom - 16;
+    const spaceAbove = rect.top - 88;
+    const openUpward = spaceBelow < 270 && spaceAbove > spaceBelow;
+    const available = openUpward ? spaceAbove : spaceBelow;
+
+    setPlacement(openUpward ? "top" : "bottom");
+    setMaxHeight(Math.max(140, Math.min(256, Math.floor(available))));
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -55,9 +78,15 @@ export function CustomSelect({
       }
     };
 
+    const onResize = () => computeDropdownPosition();
+
     document.addEventListener("mousedown", onMouseDown);
-    return () => document.removeEventListener("mousedown", onMouseDown);
-  }, [open]);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open, computeDropdownPosition]);
 
   useEffect(() => {
     if (!open || !shouldScrollRef.current) return;
@@ -77,6 +106,7 @@ export function CustomSelect({
 
   const openMenu = () => {
     const idx = options.findIndex((opt) => opt.value === value);
+    computeDropdownPosition();
     shouldScrollRef.current = true;
     setHighlightedIndex(idx >= 0 ? idx : 0);
     setOpen(true);
@@ -192,19 +222,22 @@ export function CustomSelect({
             id={listboxId}
             role="listbox"
             data-lenis-prevent
+            style={{ maxHeight }}
             initial={
               prefersReducedMotion
                 ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: -6, scale: 0.98 }
+                : { opacity: 0, y: placement === "top" ? 6 : -6, scale: 0.98 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: -4, scale: 0.98 }
+                : { opacity: 0, y: placement === "top" ? 4 : -4, scale: 0.98 }
             }
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 right-0 z-50 mt-2 max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-1.5 shadow-lg shadow-ink/10"
+            className={`absolute left-0 right-0 z-30 overflow-y-auto rounded-xl border border-border bg-card p-1.5 shadow-lg shadow-ink/10 ${
+              placement === "top" ? "bottom-full mb-2" : "top-full mt-2"
+            }`}
           >
             {options.map((opt, idx) => {
               const isSelected = opt.value === value;
