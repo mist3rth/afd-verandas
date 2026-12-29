@@ -95,28 +95,36 @@ export function Hero() {
             ))}
           </ul>
 
-          <div
-            className="hero-reveal flex flex-col gap-3 pt-2 sm:flex-row sm:items-center"
-            style={{ animationDelay: "340ms" }}
-          >
-            <Button asChild size="lg" className="text-[14px] sm:text-base">
-              <Link href="/demande-de-devis/">
-                <span>Demander mon devis</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Link
-              href="/showrooms/"
-              className="group inline-flex min-h-11 items-center justify-center gap-2 px-2 py-2 text-[15px] font-semibold text-white/95 transition-colors hover:text-white focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:justify-start sm:px-3 sm:text-base"
+          <div className="space-y-2.5 pt-2">
+            <div
+              className="hero-reveal flex flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ animationDelay: "340ms" }}
             >
-              <MapPin
-                className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:scale-110"
-                aria-hidden="true"
-              />
-              <span className="underline-offset-4 group-hover:underline">
-                Découvrir nos 4 showrooms
-              </span>
-            </Link>
+              <Button asChild size="lg" className="text-[14px] sm:text-base">
+                <Link href="/demande-de-devis/">
+                  <span>Demander mon devis</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Link
+                href="/showrooms/"
+                className="group inline-flex min-h-11 items-center justify-center gap-2 px-2 py-2 text-[15px] font-semibold text-white/95 transition-colors hover:text-white focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:justify-start sm:px-3 sm:text-base"
+              >
+                <MapPin
+                  className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
+                <span className="underline-offset-4 group-hover:underline">
+                  Découvrir nos 4 showrooms
+                </span>
+              </Link>
+            </div>
+            <p
+              className="hero-reveal text-center text-xs font-medium text-white/75 sm:text-left"
+              style={{ animationDelay: "380ms" }}
+            >
+              Devis gratuit et sans engagement · Étude 3D offerte
+            </p>
           </div>
         </div>
       </div>
