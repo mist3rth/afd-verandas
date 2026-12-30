@@ -45,7 +45,7 @@ export const employeurPiliers = [
     icon: "briefcase" as const,
     titre: "PME solide depuis 1993",
     detail:
-      "~29,5 M€ de chiffre d'affaires, 165 salariés et des chantiers variés (vérandas, pergolas, métallerie).",
+      "~29,5 M€ de chiffre d'affaires, 170 salariés et des chantiers variés (vérandas, pergolas, métallerie).",
   },
 ] as const;
 
@@ -260,7 +260,7 @@ export const offresEmploi: readonly OffreEmploi[] = [
       "Culture Product AI-Driven : automatisation, projection client & studio créatif augmenté",
     ],
     presentation: [
-      "Création de poste née d'une conviction forte : un fabricant français indépendant fort de 165 salariés et de 30 ans de savoir-faire mérite une stratégie digitale et produit au niveau des meilleurs standards tech, sans dépendre d'agences externes lentes et génériques.",
+      "Création de poste née d'une conviction forte : un fabricant français indépendant fort de 170 salariés et de 30 ans de savoir-faire mérite une stratégie digitale et produit au niveau des meilleurs standards tech, sans dépendre d'agences externes lentes et génériques.",
       "Directement rattaché à la présidence, vous orchestrez la refonte et l'accélération de l'écosystème digital AFD : acquisition locale sur nos 14 départements, expérience produit sur le web, studio de contenus augmenté par l'IA et nouveaux outils d'aide à la vente pour nos 4 showrooms.",
     ],
     missions: [

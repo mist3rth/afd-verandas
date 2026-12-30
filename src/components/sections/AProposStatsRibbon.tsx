@@ -29,7 +29,7 @@ const statsItems: readonly StatItem[] = [
   {
     index: "03",
     category: "Équipes",
-    value: "165",
+    value: "170",
     unit: " salariés",
     label: "Collaborateurs internes AFD",
   },

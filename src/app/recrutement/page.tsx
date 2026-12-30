@@ -54,7 +54,7 @@ export default function RecrutementPage() {
               className="object-cover"
             />
             <span className="absolute left-4 top-4 inline-flex items-center rounded-md bg-ink/85 px-3 py-1.5 font-display text-[11px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/15 backdrop-blur-xs">
-              165 salariés · 4 sites en France
+              170 salariés · 4 sites en France
             </span>
           </div>
 

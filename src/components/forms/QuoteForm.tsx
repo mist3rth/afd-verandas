@@ -96,8 +96,8 @@ export function QuoteForm() {
         <CardContent className="space-y-4">
           <p className="text-base text-ink leading-relaxed">{state.message}</p>
           <p className="text-xs text-muted">
-            Mode pré-production locale : cette demande a été enregistrée dans{" "}
-            <code>data/leads.ndjson</code> (aucun e-mail envoyé).
+            Environnement de démonstration AFD Habitat — routage territorial
+            simulé en temps réel (aucun e-mail commercial envoyé).
           </p>
         </CardContent>
       </Card>
