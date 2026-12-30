@@ -20,7 +20,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { GardeCorpsFinitionsEditorial } from "@/components/sections/GardeCorpsFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 import { PageBanner } from "@/components/sections/PageBanner";
 
 const data = menuiseriesPages["garde-corps-escaliers"];
@@ -613,7 +613,7 @@ export default function GardeCorpsEscaliersPage() {
             </article>
           </div>
 
-          <GardeCorpsFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="garde-corps-escaliers" />
         </div>
       </section>
 

@@ -22,7 +22,7 @@ import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { PortailsCloturesFinitionsEditorial } from "@/components/sections/PortailsCloturesFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 
 const data = menuiseriesPages["portails-clotures"];
 const brochure = brochures["portails-clotures"];
@@ -636,7 +636,7 @@ export default function PortailsCloturesPage() {
             </article>
           </div>
 
-          <PortailsCloturesFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="portails-clotures" />
         </div>
       </section>
 

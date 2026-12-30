@@ -21,8 +21,9 @@ import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { FenetresFinitionsEditorial } from "@/components/sections/FenetresFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 import { PageBanner } from "@/components/sections/PageBanner";
+import { ProductOverviewSection } from "@/components/sections/ProductRangeBlocks";
 
 const data = menuiseriesPages["fenetres-baies-vitrees"];
 const brochure = brochures["fenetres-baies-vitrees"];
@@ -190,66 +191,16 @@ export default function FenetresBaiesPage() {
         path={data.slug}
       />
 
-      {/* Niveau 1 : Vue d'ensemble */}
-      <section className="w-full px-4 pt-[30px] pb-14 sm:px-[30px] sm:py-14">
-        <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
-          <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden rounded-2xl border border-border lg:col-span-7">
-            <Image
-              src={images.fenetresBaiesVueEnsemble}
-              alt="Maison contemporaine équipée d'une grande baie vitrée coulissante et de fenêtres aluminium gris anthracite AFD"
-              fill
-              priority
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              quality={75}
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0 space-y-5 lg:col-span-5">
-            <h2 className="font-display text-[22px] leading-snug font-extrabold text-ink sm:text-2xl sm:leading-8">
-              {data.introTitle}
-            </h2>
-            <p className="text-base text-muted leading-relaxed">
-              {data.introText}
-            </p>
-            <ul className="space-y-2.5 text-sm text-ink">
-              {data.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button asChild size="lg">
-                <Link
-                  href={`/demande-de-devis/?projet=${data.projectParam}`}
-                  data-sticky-cta-trigger="true"
-                >
-                  <span>{data.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="justify-center text-center"
-              >
-                <a href={brochure.href} download={brochure.filename}>
-                  <FileDown
-                    className="hidden h-4 w-4 text-brand sm:block"
-                    aria-hidden="true"
-                  />
-                  <span className="text-center">{brochure.label}</span>
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProductOverviewSection
+        image={images.fenetresBaiesVueEnsemble}
+        imageAlt="Maison contemporaine équipée d'une grande baie vitrée coulissante et de fenêtres aluminium gris anthracite AFD"
+        title={data.introTitle}
+        description={data.introText}
+        highlights={data.highlights}
+        ctaHref={`/demande-de-devis/?projet=${data.projectParam}`}
+        ctaLabel={data.ctaLabel}
+        brochure={brochure}
+      />
 
       {/* Niveau 2 : Performance & luminosité (2 colonnes avec photo + encart 4 matériaux) */}
       <section
@@ -443,7 +394,7 @@ export default function FenetresBaiesPage() {
             </article>
           </div>
 
-          <FenetresFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="fenetres-baies-vitrees" />
         </div>
       </section>
 

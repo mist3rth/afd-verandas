@@ -21,7 +21,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { PortesEntreeFinitionsEditorial } from "@/components/sections/PortesEntreeFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 
 const data = menuiseriesPages["portes-entree"];
 const brochure = brochures["portes-entree"];
@@ -847,7 +847,7 @@ export default function PortesEntreePage() {
             </article>
           </div>
 
-          <PortesEntreeFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="portes-entree" />
         </div>
       </section>
 

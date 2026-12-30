@@ -22,7 +22,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { PergolasFinitionsEditorial } from "@/components/sections/PergolasFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 
 export const metadata = buildMetadata({
   title: "Pergolas bioclimatiques aluminium sur-mesure",
@@ -608,7 +608,7 @@ export default function PergolasPage() {
             </article>
           </div>
 
-          <PergolasFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="pergolas" />
         </div>
       </section>
 

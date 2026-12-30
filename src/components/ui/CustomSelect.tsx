@@ -20,7 +20,10 @@ export function CustomSelect({
   id,
   name,
   options,
-  defaultValue,
+  defaultValue = "",
+  value: controlledValue,
+  onChange,
+  placeholder = "Sélectionner une option",
   ariaInvalid,
   ariaDescribedBy,
   className = "",
@@ -28,7 +31,10 @@ export function CustomSelect({
   id: string;
   name: string;
   options: readonly SelectOption[];
-  defaultValue: string;
+  defaultValue?: string;
+  value?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
   ariaInvalid?: boolean;
   ariaDescribedBy?: string;
   className?: string;
@@ -40,17 +46,18 @@ export function CustomSelect({
   const listboxRef = useRef<HTMLDivElement>(null);
   const shouldScrollRef = useRef(false);
 
-  const [value, setValue] = useState(defaultValue);
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const isControlled = controlledValue !== undefined;
+  const value = isControlled ? controlledValue : internalValue;
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState<"bottom" | "top">("bottom");
   const [maxHeight, setMaxHeight] = useState(256);
   const [highlightedIndex, setHighlightedIndex] = useState(() => {
-    const idx = options.findIndex((opt) => opt.value === defaultValue);
+    const idx = options.findIndex((opt) => opt.value === value);
     return idx >= 0 ? idx : 0;
   });
 
-  const selectedOption =
-    options.find((opt) => opt.value === value) ?? options[0];
+  const selectedOption = options.find((opt) => opt.value === value);
 
   const computeDropdownPosition = useCallback(() => {
     const trigger = triggerRef.current;
@@ -98,7 +105,10 @@ export function CustomSelect({
   }, [open, highlightedIndex]);
 
   const selectOption = (opt: SelectOption, idx: number) => {
-    setValue(opt.value);
+    if (!isControlled) {
+      setInternalValue(opt.value);
+    }
+    onChange?.(opt.value);
     setHighlightedIndex(idx);
     setOpen(false);
     triggerRef.current?.focus();
@@ -206,7 +216,13 @@ export function CustomSelect({
         onClick={() => (open ? setOpen(false) : openMenu())}
         className="flex h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-card pl-3.5 pr-4 py-2 text-left text-base text-ink transition-colors hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <span className="min-w-0 flex-1 truncate">{selectedOption?.label ?? ""}</span>
+        <span
+          className={`min-w-0 flex-1 truncate ${
+            selectedOption ? "text-ink" : "text-muted"
+          }`}
+        >
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
             open ? "rotate-180 text-brand" : ""

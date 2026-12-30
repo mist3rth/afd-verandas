@@ -9,11 +9,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { agences, getAgenceBySlug, siege, type Agence } from "@/content/agences";
+import { buildSavMailto, SavSchema } from "@/lib/leads/sav-schema";
 import { Button } from "@/components/ui/button";
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FieldError } from "./FormPrimitives";
 
 const agenceOptions: readonly SelectOption[] = [
   ...agences.map((agence) => ({
@@ -53,7 +55,10 @@ const natureOptions: readonly SelectOption[] = [
 ];
 
 type FormErrors = Partial<
-  Record<"nom" | "telephone" | "email" | "ville" | "description", string>
+  Record<
+    "agence" | "ouvrage" | "nature" | "nom" | "telephone" | "email" | "ville" | "description",
+    string
+  >
 >;
 
 type SubmittedSav = {
@@ -63,49 +68,6 @@ type SubmittedSav = {
   nature: string;
 };
 
-function buildSavMailto(
-  targetAgence: Agence,
-  payload: {
-    ouvrage: string;
-    nature: string;
-    annee: string;
-    reference: string;
-    nom: string;
-    telephone: string;
-    email: string;
-    ville: string;
-    description: string;
-  }
-): string {
-  const subject = `[SAV AFD] ${payload.ouvrage} — ${payload.nature} (${payload.ville})`;
-  const bodyLines = [
-    "Bonjour l'équipe AFD,",
-    "",
-    "Je souhaite déclarer une demande de Service Après-Vente (SAV) :",
-    "",
-    `• Ouvrage concerné : ${payload.ouvrage}`,
-    `• Nature de la demande : ${payload.nature}`,
-    `• Agence ciblée : ${targetAgence.nom}`,
-    payload.annee ? `• Année d'installation : ${payload.annee}` : null,
-    payload.reference ? `• Référence dossier / facture : ${payload.reference}` : null,
-    "",
-    "Coordonnées :",
-    `• Nom & prénom : ${payload.nom}`,
-    `• Téléphone : ${payload.telephone}`,
-    `• E-mail : ${payload.email}`,
-    `• Code postal & ville : ${payload.ville}`,
-    "",
-    "Description du constat :",
-    payload.description,
-    "",
-    "(Pensez à joindre 2 à 3 photos de votre ouvrage à cet e-mail pour accélérer le diagnostic.)",
-  ].filter((line): line is string => line !== null);
-
-  return `mailto:${targetAgence.email}?subject=${encodeURIComponent(
-    subject
-  )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-}
-
 export function SavForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState<SubmittedSav | null>(null);
@@ -114,59 +76,56 @@ export function SavForm() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
 
-    const agenceId = String(formData.get("agence") ?? "la-chatre").trim();
-    const ouvrage = String(formData.get("ouvrage") ?? "").trim();
-    const nature = String(formData.get("nature") ?? "").trim();
-    const annee = String(formData.get("annee") ?? "").trim();
-    const reference = String(formData.get("reference") ?? "").trim();
-    const nom = String(formData.get("nom") ?? "").trim();
-    const telephone = String(formData.get("telephone") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-    const ville = String(formData.get("ville") ?? "").trim();
-    const description = String(formData.get("description") ?? "").trim();
+    const parsed = SavSchema.safeParse({
+      agence: String(formData.get("agence") ?? ""),
+      ouvrage: String(formData.get("ouvrage") ?? ""),
+      nature: String(formData.get("nature") ?? ""),
+      annee: String(formData.get("annee") ?? ""),
+      reference: String(formData.get("reference") ?? ""),
+      nom: String(formData.get("nom") ?? ""),
+      telephone: String(formData.get("telephone") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      ville: String(formData.get("ville") ?? ""),
+      description: String(formData.get("description") ?? ""),
+    });
 
-    const nextErrors: FormErrors = {};
-    if (nom.length < 2) {
-      nextErrors.nom = "Merci d'indiquer votre nom et prénom.";
-    }
-    if (telephone.replace(/\D/g, "").length < 8) {
-      nextErrors.telephone = "Merci d'indiquer un numéro de téléphone valide.";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = "Merci d'indiquer une adresse e-mail valide.";
-    }
-    if (ville.length < 2) {
-      nextErrors.ville = "Merci de préciser votre code postal et votre ville.";
-    }
-    if (description.length < 10) {
-      nextErrors.description =
-        "Merci de décrire brièvement le besoin ou l'anomalie constatée.";
-    }
-
-    if (Object.keys(nextErrors).length > 0) {
+    if (!parsed.success) {
+      const nextErrors: FormErrors = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0];
+        if (
+          typeof key === "string" &&
+          key in {
+            agence: 1,
+            ouvrage: 1,
+            nature: 1,
+            nom: 1,
+            telephone: 1,
+            email: 1,
+            ville: 1,
+            description: 1,
+          }
+        ) {
+          const typedKey = key as keyof FormErrors;
+          if (!nextErrors[typedKey]) {
+            nextErrors[typedKey] = issue.message;
+          }
+        }
+      }
       setErrors(nextErrors);
       return;
     }
 
+    const data = parsed.data;
     setErrors({});
-    const targetAgence = getAgenceBySlug(agenceId) ?? siege;
-    const mailtoHref = buildSavMailto(targetAgence, {
-      ouvrage,
-      nature,
-      annee,
-      reference,
-      nom,
-      telephone,
-      email,
-      ville,
-      description,
-    });
+    const targetAgence = getAgenceBySlug(data.agence) ?? siege;
+    const mailtoHref = buildSavMailto(targetAgence, data);
 
     setSubmitted({
       agence: targetAgence,
       mailtoHref,
-      ouvrage,
-      nature,
+      ouvrage: data.ouvrage,
+      nature: data.nature,
     });
   };
 
@@ -266,33 +225,45 @@ export function SavForm() {
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div className="min-w-0 space-y-2 sm:col-span-2">
-          <Label htmlFor="sav-agence">Agence de rattachement</Label>
+          <Label htmlFor="sav-agence">Agence de rattachement *</Label>
           <CustomSelect
             id="sav-agence"
             name="agence"
             options={agenceOptions}
-            defaultValue="la-chatre"
+            defaultValue=""
+            placeholder="Choisir mon agence"
+            ariaInvalid={Boolean(errors.agence)}
+            ariaDescribedBy={errors.agence ? "sav-agence-error" : undefined}
           />
+          <FieldError id="sav-agence-error" message={errors.agence} />
         </div>
 
         <div className="min-w-0 space-y-2">
-          <Label htmlFor="sav-ouvrage">Ouvrage concerné</Label>
+          <Label htmlFor="sav-ouvrage">Ouvrage concerné *</Label>
           <CustomSelect
             id="sav-ouvrage"
             name="ouvrage"
             options={ouvrageOptions}
-            defaultValue="Véranda / extension"
+            defaultValue=""
+            placeholder="Choisir l'ouvrage concerné"
+            ariaInvalid={Boolean(errors.ouvrage)}
+            ariaDescribedBy={errors.ouvrage ? "sav-ouvrage-error" : undefined}
           />
+          <FieldError id="sav-ouvrage-error" message={errors.ouvrage} />
         </div>
 
         <div className="min-w-0 space-y-2">
-          <Label htmlFor="sav-nature">Nature de la demande</Label>
+          <Label htmlFor="sav-nature">Nature de la demande *</Label>
           <CustomSelect
             id="sav-nature"
             name="nature"
             options={natureOptions}
-            defaultValue="Réglage / ajustement"
+            defaultValue=""
+            placeholder="Choisir la nature de la demande"
+            ariaInvalid={Boolean(errors.nature)}
+            ariaDescribedBy={errors.nature ? "sav-nature-error" : undefined}
           />
+          <FieldError id="sav-nature-error" message={errors.nature} />
         </div>
 
         <div className="min-w-0 space-y-2">
@@ -330,11 +301,7 @@ export function SavForm() {
             aria-describedby={errors.nom ? "sav-nom-error" : undefined}
             placeholder="Jean Dupont"
           />
-          {errors.nom ? (
-            <p id="sav-nom-error" className="text-xs font-medium text-brand">
-              {errors.nom}
-            </p>
-          ) : null}
+          <FieldError id="sav-nom-error" message={errors.nom} />
         </div>
 
         <div className="min-w-0 space-y-2">
@@ -351,14 +318,7 @@ export function SavForm() {
             }
             placeholder="06 00 00 00 00"
           />
-          {errors.telephone ? (
-            <p
-              id="sav-telephone-error"
-              className="text-xs font-medium text-brand"
-            >
-              {errors.telephone}
-            </p>
-          ) : null}
+          <FieldError id="sav-telephone-error" message={errors.telephone} />
         </div>
 
         <div className="min-w-0 space-y-2">
@@ -373,11 +333,7 @@ export function SavForm() {
             aria-describedby={errors.email ? "sav-email-error" : undefined}
             placeholder="vous@exemple.fr"
           />
-          {errors.email ? (
-            <p id="sav-email-error" className="text-xs font-medium text-brand">
-              {errors.email}
-            </p>
-          ) : null}
+          <FieldError id="sav-email-error" message={errors.email} />
         </div>
 
         <div className="min-w-0 space-y-2">
@@ -392,11 +348,7 @@ export function SavForm() {
             aria-describedby={errors.ville ? "sav-ville-error" : undefined}
             placeholder="36400 La Châtre"
           />
-          {errors.ville ? (
-            <p id="sav-ville-error" className="text-xs font-medium text-brand">
-              {errors.ville}
-            </p>
-          ) : null}
+          <FieldError id="sav-ville-error" message={errors.ville} />
         </div>
 
         <div className="min-w-0 space-y-2 sm:col-span-2">
@@ -413,12 +365,7 @@ export function SavForm() {
             placeholder="Décrivez l'élément concerné (vantail, moteur, joint, télécommande...), les symptômes et vos disponibilités."
           />
           {errors.description ? (
-            <p
-              id="sav-description-error"
-              className="text-xs font-medium text-brand"
-            >
-              {errors.description}
-            </p>
+            <FieldError id="sav-description-error" message={errors.description} />
           ) : (
             <p className="text-xs text-muted">
               Astuce : vous pourrez joindre 2 à 3 photos lors de l&apos;envoi de

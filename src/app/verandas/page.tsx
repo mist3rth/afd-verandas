@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  FileDown,
   Layers,
   Lock,
   Palette,
@@ -23,7 +22,8 @@ import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { VerandasFinitionsEditorial } from "@/components/sections/VerandasFinitionsEditorial";
+import { ProductOverviewSection } from "@/components/sections/ProductRangeBlocks";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 
 export const metadata = buildMetadata({
   title: "Vérandas aluminium sur-mesure 4 saisons",
@@ -186,75 +186,20 @@ export default function VerandasPage() {
         path="/verandas/"
       />
 
-      {/* Niveau 1 : Vue d'ensemble */}
-      <section className="w-full px-4 pt-[30px] pb-14 sm:px-[30px] sm:py-14">
-        <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
-          <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden rounded-2xl border border-border lg:col-span-7">
-            <Image
-              src={images.verandaVueEnsemble}
-              alt="Salon lumineux dans une véranda aluminium toiture plate AFD ouverte sur un jardin"
-              fill
-              priority
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              quality={75}
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0 space-y-5 lg:col-span-5">
-            <h2 className="font-display text-[22px] leading-snug font-extrabold text-ink sm:text-2xl sm:leading-8">
-              Le confort d&apos;une vraie extension maçonnée, la lumière en plus
-            </h2>
-            <p className="text-base text-muted leading-relaxed">
-              Oubliez l&apos;effet de serre en été et le froid en hiver. Nos
-              vérandas 4 saisons associent profilés aluminium à rupture de pont
-              thermique, toiture haute performance et coulissants à levage.
-            </p>
-            <ul className="space-y-2.5 text-sm text-ink">
-              {[
-                "Étude technique et intégration 3D sur photo de votre maison",
-                "Choix de teintes RAL thermolaquées Qualicoat",
-                "Financement possible sous 48 h et garantie décennale",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button asChild size="lg">
-                <Link
-                  href="/demande-de-devis/?projet=veranda"
-                  data-sticky-cta-trigger="true"
-                >
-                  <span>Demander mon devis gratuit</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="justify-center text-center"
-              >
-                <a
-                  href={brochures.verandas.href}
-                  download={brochures.verandas.filename}
-                >
-                  <FileDown
-                    className="hidden h-4 w-4 text-brand sm:block"
-                    aria-hidden="true"
-                  />
-                  <span className="text-center">{brochures.verandas.label}</span>
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProductOverviewSection
+        image={images.verandaVueEnsemble}
+        imageAlt="Salon lumineux dans une véranda aluminium toiture plate AFD ouverte sur un jardin"
+        title="Le confort d'une vraie extension maçonnée, la lumière en plus"
+        description="Oubliez l'effet de serre en été et le froid en hiver. Nos vérandas 4 saisons associent profilés aluminium à rupture de pont thermique, toiture haute performance et coulissants à levage."
+        highlights={[
+          "Étude technique et intégration 3D sur photo de votre maison",
+          "Choix de teintes RAL thermolaquées Qualicoat",
+          "Financement possible sous 48 h et garantie décennale",
+        ]}
+        ctaHref="/demande-de-devis/?projet=veranda"
+        ctaLabel="Demander mon devis gratuit"
+        brochure={brochures.verandas}
+      />
 
       {/* Niveau 2 : Comprendre le confort 4 saisons */}
       <section
@@ -608,7 +553,7 @@ export default function VerandasPage() {
             </article>
           </div>
 
-          <VerandasFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="verandas" />
         </div>
       </section>
 

@@ -20,7 +20,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { PortesGarageFinitionsEditorial } from "@/components/sections/PortesGarageFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 
 const data = menuiseriesPages["portes-de-garage"];
 const brochure = brochures["portes-de-garage"];
@@ -606,7 +606,7 @@ export default function PortesGaragePage() {
             </article>
           </div>
 
-          <PortesGarageFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="portes-de-garage" />
         </div>
       </section>
 

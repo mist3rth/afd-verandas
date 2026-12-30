@@ -22,7 +22,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { VoletsBsoFinitionsEditorial } from "@/components/sections/VoletsBsoFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 
 const data = menuiseriesPages["volets-bso"];
 const brochure = brochures["volets-bso"];
@@ -781,7 +781,7 @@ export default function VoletsBsoPage() {
             </article>
           </div>
 
-          <VoletsBsoFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="volets-bso" />
         </div>
       </section>
 

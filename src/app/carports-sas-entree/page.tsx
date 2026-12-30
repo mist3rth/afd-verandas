@@ -16,7 +16,7 @@ import { images } from "@/content/produits";
 import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
-import { CarportsSasFinitionsEditorial } from "@/components/sections/CarportsSasFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
 import { DecorsMetalCallout } from "@/components/sections/DecorsMetalCallout";
@@ -599,7 +599,7 @@ export default function CarportsSasPage() {
             </article>
           </div>
 
-          <CarportsSasFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="carports-sas-entree" />
         </div>
       </section>
 

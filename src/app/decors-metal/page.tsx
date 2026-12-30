@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { HouseWatermarkMotion } from "@/components/ui/HouseWatermarkMotion";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MobileStickyCta } from "@/components/sections/MobileStickyCta";
-import { DecorsMetalFinitionsEditorial } from "@/components/sections/DecorsMetalFinitionsEditorial";
+import { ProductFinitionsEditorial } from "@/components/sections/ProductFinitionsEditorial";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageBanner } from "@/components/sections/PageBanner";
 
@@ -777,7 +777,7 @@ export default function DecorsMetalPage() {
             </article>
           </div>
 
-          <DecorsMetalFinitionsEditorial />
+          <ProductFinitionsEditorial gamme="decors-metal" />
         </div>
       </section>
 
